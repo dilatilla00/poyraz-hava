@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Poyraz Hava</title>
+<meta name="claude:search" content="Yatay ekranda oynanan Türkçe havayolu işletme oyunu. Oyuncu tek pervaneli uçakla başlar, hat açar, bilet fiyatı belirler, uçak için pazarlık yapar, kabini donatır, slot ihalesine girer ve holding kurar. Koyu zemin, turuncu vurgu ve 2D çizimli, menü tabanlı bir tycoon oyunudur.">
+<meta name="description" content="Tek pervaneli uçakla başla, kendi havayolunu kur.">
+<meta name="theme-color" content="#15171B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="gorsel/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="gorsel/ikon-180.png">
+<link rel="stylesheet" href="css/oyun.css">
+</head>
+<body>
+<div id="sahne" hidden>
+  <nav id="ray" aria-label="Ana menü"></nav>
+  <div id="govde">
+    <header id="ust"></header>
+    <main id="icerik"></main>
+  </div>
+</div>
+<div id="katman"></div>
+<div id="bildirim" aria-live="polite"></div>
+<div id="cevir"><div class="telefon"></div><p>Telefonunu yan çevir</p><button data-a="dikey">Böyle devam et</button></div>
+<script src="js/cizim.js"></script>
+<script src="js/veri.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/arayuz.js"></script>
+</body>
+</html>
