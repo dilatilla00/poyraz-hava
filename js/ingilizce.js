@@ -649,7 +649,8 @@ Geri çevir|Decline
 Okul başka şirketle gitti.|The school flew with someone else.
 Film ekibi uçağını kiralamak istiyor|A film crew wants to rent your plane
 Uçak 8 saat yerde kalır.|The plane stays on the ground for 8 hours.
-Kirala|Rent it out
+Kiraya ver|Rent it out
+Kirala|Lease
 Kira peşin yattı.|The rent was paid up front.
 İstemem|No thanks
 Uçakların uçmaya devam ediyor.|Your planes keep flying.
@@ -1208,11 +1209,11 @@ Kaydın geldi, kaldığın yerden devam et.|Your save is here, pick up where you
 Yapıştırma izni gerekiyor, tekrar dene.|Paste permission is needed, try again.
 Oyun ana ekranına eklendi.|The game was added to your home screen.
 Bilgi toplamıyoruz|We collect no data
-Oyun senden konum, rehber ya da başka bir kişisel bilgi istemez. Şirketine verdiğin ad da cihazından çıkmaz. Reklam, takip ve satın alma yok.|The game does not ask for your location, contacts or any other personal information. The name you give your company stays on your device. No ads, tracking or purchases.
+Oyun senden konum, rehber ya da başka bir kişisel bilgi istemez. Şirketine verdiğin ad da cihazından çıkmaz. Reklam ve takip yok.|The game does not ask for your location, contacts or any other personal information. The name you give your company stays on your device. No ads and no tracking.
 Kaydın sende kalır|Your save stays with you
 Şirketinin kaydı yalnızca bu cihazda durur. Oyunu silersen kaydın da silinir. Ayarlar'daki "Baştan başla" da kaydı siler.|Your company is stored only on this device. Deleting the game deletes your save. "Start over" in Settings also deletes it.
 Game Center|Game Center
-Game Center açıksa kazandığın rozetler Apple'a iletilir ve onları Apple saklar. Game Center'ı iPhone ya da iPad ayarlarından kapatabilirsin.|If Game Center is on, the badges you earn are sent to Apple and stored by Apple. You can turn Game Center off in your iPhone or iPad settings.
+Game Center açıksa kazandığın rozetler ve haftalık ligdeki en iyi puanın Apple'a iletilir, onları Apple saklar. Puanın, Game Center takma adınla birlikte diğer oyunculara görünür. Game Center'ı iPhone ya da iPad ayarlarından kapatabilirsin.|If Game Center is on, the badges you earn and your best weekly league score are sent to Apple, and Apple stores them. Other players can see your score with your Game Center nickname. You can turn Game Center off in your iPhone or iPad settings.
 Tarayıcı sürümü|Web version
 Oyunun sayfası GitHub'da durur. GitHub, güvenlik için ziyaretçilerin IP adresini kendi kayıtlarında tutabilir.|The game's page is hosted on GitHub. GitHub may keep visitors' IP addresses in its logs for security.
 Çocuklar|Children
@@ -1585,4 +1586,139 @@ Kupa primi günlük ücretin 12 katı.|The cup bonus is 12 times the daily fee.
 *, ₺* gün|*, ₺* a day
 Yurt dışı hattın yok, önce onu aç|You have no international routes, open one first
 Uzak hattın yok, önce onu aç|You have no long-haul routes, open one first
+Tam sürüm|Full game
+Tam sürümde|In full game
+Bu, tam sürümde açılıyor.|This opens in the full game.
+Tam sürümü aç|Unlock full game
+Sırada dünya var|The world is next
+* Hava dünyaya uçmaya hazır.|* Air is ready to fly the world.
+Türkiye bölümü ücretsiz, dünya tam sürümde.|Türkiye is free, the world is in the full game.
+# yurt dışı hattı|$1 international routes
+Paris, Londra, New York, Tokyo, Rio|Paris, London, New York, Tokyo, Rio
+# yeni uçak|$1 new planes
+Kargo uçağı, özel jet ve iki katlı Albatros 520|A cargo plane, a private jet and the double-deck Albatros 520
+Cam plazadan gökdelene|From glass tower to skyscraper
+Yeni merkezler, büyük takımlar, büyük ortaklar|New head offices, bigger teams, bigger partners
+Yalı, özel ada, uzay yolculuğu|Mansion, private island, trip to space
+Müzenin en değerli parçaları da burada|The museum's finest pieces are here too
+Tek ödeme, abonelik yok. Şirketin aynen devam eder.|One payment, no subscription. Your company carries on.
+Tam sürüm iPhone ve iPad uygulamasında.|The full game is in the iPhone and iPad app.
+App Store'da aç|Open in App Store
+App Store bekleniyor|Waiting for App Store
+Onay bekleniyor|Waiting for approval
+Fiyat alınıyor|Getting the price
+Satın almayı geri yükle|Restore purchase
+Aile onayı gerekiyor. Onaylanınca tam sürüm kendiliğinden açılır.|Family approval is needed. The full game opens by itself once it's approved.
+App Store'a ulaşılamadı. İnternetini kontrol et.|Couldn't reach the App Store. Check your connection.
+Satın alma tamamlanamadı. Biraz sonra yeniden deneyebilirsin.|The purchase didn't go through. You can try again in a moment.
+Satın alma geri yüklenemedi. Biraz sonra yeniden dene.|The purchase couldn't be restored. Try again in a moment.
+Bu Apple hesabında tam sürüm bulunamadı.|No full game purchase was found on this Apple account.
+Tam sürüm açıldı. İyi uçuşlar patron.|Full game unlocked. Have a good flight, boss.
+* Hava renklerinde Albatros 520|Albatros 520 in * Air colors
+Dünya senin, patron|The world is yours, boss
+Tam sürüm açıldı. Teşekkürler, şimdi uçaklar nereye isterse gitsin.|The full game is unlocked. Thank you! Now your planes can go anywhere.
+Yurt dışı hatları|International routes
+Haritada Yakın ve Uzak sekmelerinde|On the map, under Nearby and Long-haul
+Büyük uçaklar|Bigger planes
+Uçak pazarında seni bekliyor|Waiting for you in the plane market
+Holding ekranında, Genel merkez|On the Holding screen, under Head office
+Holding ekranında, Keyfin|On the Holding screen, under Treats
+Açık, teşekkürler|Unlocked, thank you
+Dünya hatları ve büyük uçaklar|World routes and bigger planes
+Satın alma|Purchase
+Tam sürümün ödemesini Apple alır. Kart bilgilerin bize gelmez, biz yalnızca tam sürümün açık olup olmadığını biliriz.|Apple takes the payment for the full game. We never receive your card details, the app only knows whether the full game is unlocked.
+Haftalık Lig|Weekly League
+Türkiye Ligi|Türkiye League
+Dünya Ligi|World League
+Türkiye Ligi sürüyor|Türkiye League in progress
+Dünya Ligi sürüyor|World League in progress
+# gün # saat kaldı|* days * hours left
+# gün # saat|* days * hours
+# saat kaldı|* hours left
+# dakika kaldı|* minutes left
+# dakika|* minutes
+# gün kaldı|* days left
+Son gün|Last day
+Yeni şirket|New airline
+16 şehir, 3 uçak modeli|16 cities, 3 plane models
+30 şehir, bütün uçaklar|30 cities, every plane
+Yaz sezonu|Summer season
+Temmuz geldi, sahil hatları dolup taşıyor.|It's July and the beach routes are packed.
+Pahalı yakıt|Pricey fuel
+Yakıt %140 ile başlıyor. Uzun hatlar cep yakar.|Fuel starts at 140%. Long routes will hurt.
+Yıl sonu telaşı|Year-end rush
+Kasım bitiyor. İndirim haftası ve yılbaşı kapıda.|November is ending. Sale week and New Year are close.
+Kötü ün|Bad reputation
+İtibarın 25. Önce yolcunun gönlünü al.|Your reputation is 25. Win passengers back first.
+Kış tatili|Winter break
+Ocak ayı. Erzurum ve Kars dolu, sahiller boş.|It's January. Erzurum and Kars are full, the beaches are empty.
+Bol para, az uçak|Rich but grounded
+Kasan iki kat dolu ama elinde tek uçak var.|You have double the cash but only one plane.
+Bahar bayramları|Spring holidays
+Nevruz, karnaval ve 23 Nisan aynı haftada.|Nowruz, a carnival and Children's Day in one week.
+Borçlu şirket|Company in debt
+Bankaya borçlu bir şirketi devraldın. Faiz işliyor.|You took over a company that owes the bank. Interest is running.
+en iyi puanın|your best score
+sıran|your rank
+biten yarış|races finished
+Yarışa başla|Start the race
+Yeniden yarış|Race again
+Devam et, #. gün|Continue, day *
+Herkes|Everyone
+Arkadaşlar|Friends
+Meydan oku|Challenge
+Sıralama|Ranking
+Kendi rekorunla yarış|Race your own best
+Herkesin sıralaması iPhone ve iPad uygulamasında. Burada puanın yalnız sana görünür.|The shared ranking is in the iPhone and iPad app. Here, only you see your score.
+Sıralama geliyor|Loading the ranking
+Game Center'a soruluyor.|Asking Game Center.
+Game Center kapalı|Game Center is off
+Sıralamaya girmek için Game Center'a giriş yap. Puanın o zaman kendiliğinden yollanır.|Sign in to Game Center to join the ranking. Your score is then sent for you.
+Giriş yap|Sign in
+Sıralamaya ulaşılamadı|Couldn't reach the ranking
+Yine de yarışabilirsin. İnternet gelince puanın yollanır.|You can still race. Your score is sent once you're online.
+Haftalar uyuşmuyor|The weeks don't match
+Cihazının tarih ve saatini kontrol et.|Check the date and time on your device.
+Arkadaşların daha yarışmadı|Your friends haven't raced yet
+Bu hafta ilk sen ol, sonra onları çağır.|Be the first this week, then invite them.
+Tahta daha boş|The board is still empty
+Bu haftanın ilk puanını sen yaz.|Set the first score of the week.
+Geçen hafta # kişi arasında #. oldun.|Last week you came $2 out of $1.
+Herkes aynı parayla başlar. 7 oyun günü sonunda şirketi en değerli olan kazanır.|Everyone starts with the same cash. After 7 game days, the most valuable company wins.
+Yarış başladı. 7 gün sonra şirketin ne kadar ederse puanın o.|The race is on. Your score is what your company is worth after 7 days.
+Son gün patron. Gece yarısı şirketinin değeri puanın olacak.|Last day, boss. At midnight, your company's value becomes your score.
+Hafta bittiği için bu puan sıralamaya girmedi. Yeni hafta seni bekliyor.|The week is over, so this score didn't make the ranking. A new week awaits.
+*, şu an #. sıradasın.|*, you're number * right now.
+Haftanın ilk puanını yazdın. İstediğin kadar yeniden yarışabilirsin.|That's your first score this week. Race again as often as you like.
+Kendi rekorunu * farkla geçtin.|You beat your own best by *.
+Bu haftaki en iyi puanın *. Bir daha dene.|Your best this week is *. Give it another go.
+En büyüğü *|Biggest: *
+En değerlisi *|Most valuable: *
+# hat|* routes
+7 günde taşıdın|carried in 7 days
+Şimdilik #.|Now number *
+Herkes aynı şirketle başlar, * kaldı|Same start for everyone, * left
+Bak|View
+şirket değerin|company value
+şimdi bitse|if it ended now
+Uçak, hat, yatırım ve kasadaki para puan getirir. Borç ve bitmemiş işlerin avansı düşülür.|Planes, routes, investments and cash all count. Debt and advances on unfinished deals are taken off.
+#. gün, 7 günlük yarış|Day *, 7-day race
+Yarıştan çık|Leave the race
+Yarış kaldığı yerde bekler|The race waits where you left it
+Yarışı bırak|Quit the race
+Bu yarış silinir, ana şirketine dokunulmaz|This race is deleted, your main airline stays as it is
+Bırak|Quit
+Türkiye Ligi, #. gün|Türkiye League, day *
+Dünya Ligi, #. gün|World League, day *
+Bu yarış silinir ve puan yazılmaz. En iyi puanın durur, istediğin zaman yeniden başlayabilirsin.|This race is deleted with no score. Your best score stays, and you can start again any time.
+Yarış erken bitti|The race ended early
+Kasa bitti, banka da kredi vermiyor. Bu yarıştan puan çıkmadı ama hafta bitmeden yeniden deneyebilirsin.|You're out of cash and the bank won't lend. No score this time, but you can try again before the week ends.
+Lige dön|Back to the league
+Bu yarışta kapalı|Closed in this race
+Bu yarışta yalnız Türkiye var. Dünya hatları Dünya Ligi'nde.|This race is Türkiye only. World routes are in the World League.
+# yolcu|* passengers
+Hafta bitti patron. Bu yarışın puanı sıralamaya girmez.|The week is over, boss. This race won't count in the ranking.
+Her hafta 30 şehirle yeni bir yarış|A new race across 30 cities every week
+Yeni merkezler, özel ada, uzay yolculuğu|New headquarters, a private island, a trip to space
+Sıralama tablosu yakında gelecek iPhone ve iPad uygulamasında. Burada puanın yalnız sana görünür.|The shared ranking is coming with the iPhone and iPad app. Here, only you see your score.
 `;

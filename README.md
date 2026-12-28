@@ -14,6 +14,7 @@ Havalimanı Simülatörü: tek pervaneli uçakla başlayıp kendi havayolunu kur
 - Paranın nereden gelip nereye gittiğini gösteren hesap defteri
 - Sabah gazetesi, yolcu yorumları, 39 olay, 33 rozet, 31 hedef
 - Satın alınabilen rakip havayolları
+- Haftalık Lig: herkes aynı şirketle 7 gün yarışır, en değerli şirket kazanır. Sıralama iPhone ve iPad uygulamasında Game Center'dan gelir
 
 ## Telefona yükleme
 
@@ -39,6 +40,9 @@ Sonra tarayıcıda `http://localhost:8000` adresini aç.
 - `js/arayuz.js`: ekranlar
 - `js/ekstra.js`: gazete, kutlama, şirket, lig ve özel sefer ekranları
 - `js/uygulama.js`: telefona yükleme ve kayıt taşıma
+- `js/tam.js`: ücretsiz bölümün sınırı ve tam sürüm ekranı. App Store numarası `MAGAZA_NO`'ya yazılana kadar tarayıcı sürümü baştan sona açıktır
+- `js/lig.js`: haftalık ligin kuralları, haftanın 8 teması ve ekranı
+- `js/hakkinda.js`: sürüm, gizlilik ve lisanslar
 - `sw.js`: internetsiz açılış. Yeni görsel ya da kod dosyası eklenince buradaki listeye de yazılmalı
 - `js/cizim.js`, `js/cizim2.js`: çizimler, uçaklar ve haritalar
 - `gorsel/`, `yazi/`, `css/`: görseller, yazı tipleri ve stil

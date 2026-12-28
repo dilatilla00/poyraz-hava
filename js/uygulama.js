@@ -5,7 +5,7 @@ const yerliGonder = m => { if (YERLI) webkit.messageHandlers.oyun.postMessage(m)
 // Titreşim yalnız iPhone uygulamasında var: 'dokun', 'iyi', 'kotu'
 const titre = tur => { if (YERLI && YERLI.titresim && !(S && S.titresim === false)) yerliGonder({ is: 'titre', tur }); };
 // Kazanılan rozetler Game Center'a başarı olarak gider, kabuk yalnız eksik olanları yollar
-const rozetYolla = yeni => { if (S) yerliGonder({ is: 'rozet', hepsi: Object.keys(S.rozet), yeni: yeni || '' }); };
+const rozetYolla = yeni => { if (S && !S.lig) yerliGonder({ is: 'rozet', hepsi: Object.keys(S.rozet), yeni: yeni || '' }); };
 let kurOnay = null; // tarayıcının kendi yükleme penceresi (Android ve bilgisayarda Chrome)
 Object.assign(IKON, {
   indir: '<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>',

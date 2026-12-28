@@ -2,9 +2,9 @@
 // Gizlilik metni değişirse gizlilik.html'i de değiştir.
 const SITE = 'https://dilatilla00.github.io/poyraz-hava/';
 const GIZLILIK = [
-  ['Bilgi toplamıyoruz', 'Oyun senden konum, rehber ya da başka bir kişisel bilgi istemez. Şirketine verdiğin ad da cihazından çıkmaz. Reklam, takip ve satın alma yok.'],
+  ['Bilgi toplamıyoruz', 'Oyun senden konum, rehber ya da başka bir kişisel bilgi istemez. Şirketine verdiğin ad da cihazından çıkmaz. Reklam ve takip yok.'],
   ['Kaydın sende kalır', 'Şirketinin kaydı yalnızca bu cihazda durur. Oyunu silersen kaydın da silinir. Ayarlar\'daki "Baştan başla" da kaydı siler.'],
-  ...(YERLI ? [['Game Center', 'Game Center açıksa kazandığın rozetler Apple\'a iletilir ve onları Apple saklar. Game Center\'ı iPhone ya da iPad ayarlarından kapatabilirsin.']] : [['Tarayıcı sürümü', 'Oyunun sayfası GitHub\'da durur. GitHub, güvenlik için ziyaretçilerin IP adresini kendi kayıtlarında tutabilir.']]),
+  ...(YERLI ? [['Satın alma', 'Tam sürümün ödemesini Apple alır. Kart bilgilerin bize gelmez, biz yalnızca tam sürümün açık olup olmadığını biliriz.'], ['Game Center', 'Game Center açıksa kazandığın rozetler ve haftalık ligdeki en iyi puanın Apple\'a iletilir, onları Apple saklar. Puanın, Game Center takma adınla birlikte diğer oyunculara görünür. Game Center\'ı iPhone ya da iPad ayarlarından kapatabilirsin.']] : [['Tarayıcı sürümü', 'Oyunun sayfası GitHub\'da durur. GitHub, güvenlik için ziyaretçilerin IP adresini kendi kayıtlarında tutabilir.']]),
   ['Çocuklar', 'Kimseden bilgi toplamadığımız için çocuklardan da toplamıyoruz.'],
 ];
 const LISANSLAR = [

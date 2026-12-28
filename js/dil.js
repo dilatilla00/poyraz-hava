@@ -6,6 +6,7 @@ let DIL = (() => {
   const kayit = oku('poyraz-hava-v1'); if (kayit) try { return JSON.parse(kayit).dil || 'tr'; } catch (e) { return 'tr'; }
   return /^tr/i.test((window.POYRAZ_YERLI && POYRAZ_YERLI.dil) || navigator.language || 'tr') ? 'tr' : 'en';
 })();
+const acik = () => DIL === 'en' ? 'On' : 'Açık';   // düğmelerde. Sözlükteki Açık hava durumu içindir
 const YEREL = () => DIL === 'en' ? 'en-US' : 'tr-TR';
 const EKSIK_METIN = new Set();
 let ceviriBellek = new Map(), sozluk = null, kaliplar = null;
