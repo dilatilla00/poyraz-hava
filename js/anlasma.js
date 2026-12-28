@@ -174,7 +174,7 @@ function sezonSonu(k) {
 // --- iş anlaşmaları ---
 const isYer = () => 2 + Math.floor(S.merkez / 2);
 const isOdul = o => Math.round(o.odul * prestijKat() / 10) * 10;
-const isHedef = o => o.tur === 'yolcu' ? HATLAR[o.k].ad + ' hattında ' + o.n.toLocaleString('tr-TR') + ' yolcu taşı' : o.tur === 'sefer' ? HATLAR[o.k].ad + ' hattında ' + o.n + ' uçuş yap' : o.tur === 'yuk' ? 'Kargo uçaklarınla ' + o.n.toLocaleString('tr-TR') + ' ton yük taşı' : o.tur === 'ucuz' ? HATLAR[o.k].ad + ' biletini en çok ₺' + o.n.toLocaleString('tr-TR') + ' yap' : o.tur === 'itibar' ? 'Süre bitince itibarın en az ' + o.n + ' olsun' : 'Uçağın bir süre onların renginde uçsun';
+const isHedef = o => o.tur === 'yolcu' ? HATLAR[o.k].ad + ' hattında ' + o.n.toLocaleString(YEREL()) + ' yolcu taşı' : o.tur === 'sefer' ? HATLAR[o.k].ad + ' hattında ' + o.n + ' uçuş yap' : o.tur === 'yuk' ? 'Kargo uçaklarınla ' + o.n.toLocaleString(YEREL()) + ' ton yük taşı' : o.tur === 'ucuz' ? HATLAR[o.k].ad + ' biletini en çok ₺' + o.n.toLocaleString(YEREL()) + ' yap' : o.tur === 'itibar' ? 'Süre bitince itibarın en az ' + o.n + ' olsun' : 'Uçağın bir süre onların renginde uçsun';
 const isGunluk = o => o.tur === 'ucuz' || o.tur === 'giydir';
 function isUret() {
   const ucak = S.filo.filter(u => u.hat), yolcuHat = [...new Set(ucak.filter(u => !UCAKLAR[u.tip].tur).map(u => u.hat))], varMi = t => S.isTeklif.some(o => o.tur === t) || S.isler.some(o => o.tur === t);

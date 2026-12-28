@@ -38,14 +38,14 @@ const bosGun = () => ({ bilet: 0, yakit: 0, maas: 0, diger: 0, yolcu: 0, sefer: 
 const gunNet = g => g.bilet - g.yakit - g.maas - g.diger;
 
 // --- kayıt ---
-function kaydet() { if (!S) return; S.son = Date.now(); try { localStorage.setItem(AYAR.kayit, JSON.stringify(S)); } catch (e) { /* kayıt kapalı olabilir */ } }
+function kaydet() { if (!S) return; S.son = Date.now(); S.dil = DIL; try { localStorage.setItem(AYAR.kayit, JSON.stringify(S)); } catch (e) { /* kayıt kapalı olabilir */ } }
 function yukle() { try { const t = localStorage.getItem(AYAR.kayit); if (!t) return false; const s = JSON.parse(t); if (s.v !== 1) return false; S = s; tamamla(); return true; } catch (e) { return false; } }
 function kaydiSil() { try { localStorage.removeItem(AYAR.kayit); } catch (e) { /* boş */ } }
 function yokkenKazanc() {
   const saat = Math.min(8, (Date.now() - S.son) / 3600000), g = S.gecmis.slice(-3);
   if (saat < .1 || !g.length) return 0;
   const k = Math.round(Math.max(0, g.reduce((a, b) => a + b, 0) / g.length) * saat * .6);
-  S.para += k; return k;
+  S.para += k; S.son = Date.now(); return k;
 }
 
 // --- seviye, değer ---
@@ -206,7 +206,27 @@ function bakimaAl(u) {
   const b = bakimBedeli(u);
   if (u.durum !== 'yerde') return 'Uçak yere inince bakıma alabilirsin.';
   if (S.para < b) return 'Kasada yeterli para yok.';
-  S.para -= b; S.bugun.diger += b; u.durum = 'bakim'; u.sure = u.kalan = 240; return null;
+  S.para -= b; S.bugun.diger += b; u.durum = 'bakim'; u.sure = u.kalan = 240; delete u.bakimSira; return null;
+}
+// --- toplu işlem: filo büyüyünce tek tek uğraşmamak için ---
+const YORGUN = 70;
+const yorgunlar = () => S.filo.filter(u => u.kond < YORGUN && !u.bakimSira && (u.durum === 'yerde' || u.durum === 'ucus'));
+const bostakiler = () => S.filo.filter(u => !u.hat && u.durum !== 'ozel');
+// Yerdekiler hemen bakıma girer, havadakiler inince
+function topluBakim() {
+  let giren = 0, sirada = 0, hata = null;
+  for (const u of yorgunlar().sort((a, b) => a.kond - b.kond)) if (u.durum === 'ucus') { u.bakimSira = 1; sirada++; } else { const h = bakimaAl(u); if (h) hata = h; else giren++; }
+  return { giren, sirada, hata };
+}
+// Her uçak, fiyatlar aynı kalırken günlük kazancı en çok artıracağı hatta gider
+function topluDagit() {
+  let n = 0;
+  for (const u of bostakiler().sort((a, b) => UCAKLAR[b.tip].p - UCAKLAR[a.tip].p)) {
+    let iyi = null, kar = 0;
+    for (const k in S.hatlar) if (ulasir(u.tip, k)) { const f = S.hatlar[k].fiyat, once = tahmin(k, f).net; u.hat = k; const fark = tahmin(k, f).net - once; u.hat = null; if (fark > kar) { kar = fark; iyi = k; } }
+    if (iyi && !hatAta(u, iyi)) n++;
+  }
+  return n;
 }
 function ucakBirak(u) {
   if (S.filo.length < 2) return 'Son uçağını bırakamazsın.';
@@ -373,7 +393,7 @@ function yorumla(u, k, firtina) {
 
 // --- sabah gazetesi ---
 function gazeteYap(g) {
-  const net = Math.round(gunNet(g)), sayi = x => Math.round(x).toLocaleString('tr-TR');
+  const net = Math.round(gunNet(g)), sayi = x => Math.round(x).toLocaleString(YEREL());
   if (net > S.rekor && S.gun > 3) haber(60, S.ad + ' Hava bir günde en çok parasını kazandı', 'Muhasebe defteri iki kez kontrol etti, rakam doğru çıktı. ' + sayi(g.yolcu) + ' yolcu taşındı.', 'menu/banka');
   else if (net < 0) haber(38, S.ad + ' Hava günü zararla kapattı', 'Uçaklar uçtu ama kasa aşağı indi. Uzmanlar bilet fiyatlarına bakmayı öneriyor.', 'menu/banka');
   S.rekor = Math.max(S.rekor, net);
@@ -427,11 +447,11 @@ function adim(dk) {
     u.kalan -= dk; if (u.kalan > 0) continue;
     if (u.durum === 'ucus') inis(u);
     else if (u.durum === 'ozel') ozelBitir(u);
-    else if (u.durum === 'bakim') { u.kond = 100; u.durum = 'yerde'; u.kalan = u.sure = 15; duyur('bakim', u); if (u.sonra && !u.yon) ozelKalk(u, u.sonra); }
+    else if (u.durum === 'bakim') { u.kond = 100; delete u.bakimSira; u.durum = 'yerde'; u.kalan = u.sure = 15; duyur('bakim', u); if (u.sonra && !u.yon) ozelKalk(u, u.sonra); }
     else if (u.durum === 'hangar') { u.durum = 'yerde'; u.kalan = u.sure = 15; duyur('hazir', u); }
     else {
       u.kalan = 0;
-      if (S.ekip.bakim && u.kond < 68 && S.para > bakimBedeli(u) * 1.5) bakimaAl(u);
+      if (u.bakimSira && S.para >= bakimBedeli(u) || S.ekip.bakim && u.kond < 68 && S.para > bakimBedeli(u) * 1.5) bakimaAl(u);
       else if (S.dk >= AYAR.ilkUcus && S.dk <= AYAR.sonUcus || turu(u.tip) === 'kargo') kalkis(u);
     }
   }

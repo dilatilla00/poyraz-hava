@@ -74,14 +74,14 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`],
   ['Harita: Natural Earth', 'Türkiye ve yakın ülkeler haritası, kamu malı olan Natural Earth verisinden çizildi. naturalearthdata.com'],
 ];
-const disBag = (sayfa, i, ad) => `<a class="dug" href="${SITE}${sayfa}" target="_blank" rel="noopener">${ikon(i)}${ad}</a>`;
+const disBag = (sayfa, i, ad) => `<a class="dug" href="${SITE}${sayfa}${DIL === 'en' ? '#en' : ''}" target="_blank" rel="noopener">${ikon(i)}${ad}</a>`;
 const paragraf = t => t.split('\n\n').map(p => `<p>${kac(p)}</p>`).join('');
 const HAK = {
   oyun: () => `<div class="kart hakUst">${LOGO(RENKLER[0][0])}<div class="bos"><h3>Poyraz Hava</h3><p class="k">Havalimanı Simülatörü${YERLI ? ', sürüm ' + kac(YERLI.surum) : ''}</p></div></div>
     <div class="kart hakYazi"><p>Oyundaki havayolları, takımlar, firmalar, kişiler ve uçak modelleri uydurmadır. Gerçek kişi ve kurumlarla ilgisi yoktur.</p></div>
     <div class="hakDug">${disBag('destek.html', 'soru', 'Yardım ve destek')}${disBag('gizlilik.html', 'kilit', 'Gizlilik politikası')}</div>`,
   gizlilik: () => '<div class="kart hakYazi">' + GIZLILIK.map(([b, m]) => `<h3>${b}</h3><p>${m}</p>`).join('') + '</div>' + `<div class="hakDug">${disBag('gizlilik.html', 'kilit', 'Tamamını oku')}</div>`,
-  lisans: () => LISANSLAR.map(([b, m]) => `<details class="kart hakLisans"><summary>${b}</summary>${paragraf(m)}</details>`).join(''),
+  lisans: () => LISANSLAR.map(([b, m]) => `<details class="kart hakLisans"><summary>${b}</summary><div${m.length > 500 ? ' lang="en"' : ''}>${paragraf(m)}</div></details>`).join(''),
 };
 const hakIc = () => { const s = H.hakSekme || 'oyun'; return `<div class="bolme">${[['oyun', 'Oyun'], ['gizlilik', 'Gizlilik'], ['lisans', 'Lisanslar']].map(([k, ad]) => `<button data-a="hakkinda:${k}" class="${s === k ? 'sec' : ''}" aria-pressed="${s === k}">${ad}</button>`).join('')}</div><div class="sut kaydir hakIc">${HAK[s]()}</div>`; };
 // Oyunun içindeyken yan panelde, ana menüdeyken tam ekranda açılır
@@ -90,6 +90,6 @@ const HAK_EYLEM = {
     H.hakSekme = s || 'oyun';
     if (!$('#sahne').hidden) { H.panel = 'hakkinda'; return katmanCiz(); }
     H.menu = 'hakkinda';
-    $('#katman').innerHTML = sahneArka(`<div class="nasil hak"><div class="sat"><button class="kapa" data-a="anaMenu" aria-label="Geri">${ikon('sol')}</button><h1 class="dar" style="font-size:3rem">Hakkında</h1></div>${hakIc()}</div>`);
+    koy($('#katman'), sahneArka(`<div class="nasil hak"><div class="sat"><button class="kapa" data-a="anaMenu" aria-label="Geri">${ikon('sol')}</button><h1 class="dar" style="font-size:3rem">Hakkında</h1></div>${hakIc()}</div>`));
   },
 };

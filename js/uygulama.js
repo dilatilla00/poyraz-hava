@@ -12,6 +12,7 @@ Object.assign(IKON, {
   paylas: '<path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/>',
   ucNokta: '<g fill="currentColor"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></g>',
   artiKare: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+  dil: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   titresim: '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.500 8v8M1.500 10v4M19.500 8v8M22.500 10v4"/>',
   kopya: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
 });
@@ -34,9 +35,9 @@ function kurCiz() {
     ['indir', 'Ana ekrana ekle', 'Bu satırı seç. Bazı telefonlarda "Uygulamayı yükle" yazar.'],
     ['ucak', 'Yükle\'ye bas', 'İkon ana ekranına gelir. Kaydın da oradan devam eder.'],
   ];
-  $('#katman').innerHTML = sahneArka(`<div class="nasil"><div class="sat"><button class="kapa" data-a="anaMenu" aria-label="Geri">${ikon('sol')}</button><h1 class="dar" style="font-size:3rem">Telefona yükle</h1></div>
+  koy($('#katman'), sahneArka(`<div class="nasil"><div class="sat"><button class="kapa" data-a="anaMenu" aria-label="Geri">${ikon('sol')}</button><h1 class="dar" style="font-size:3rem">Telefona yükle</h1></div>
   <div class="adimlar">${adim.map(([i, b, m], n) => `<div class="kart"><span class="ares kurIkon">${ikon(i)}</span><div><h3>${n + 1}. ${b}</h3><p class="k">${m}</p></div></div>`).join('')}</div>
-  ${iosMu() && S ? `<div class="kart kurKayit"><div class="bos"><h3>Kaydını yanında götür</h3><p class="k">Şimdi kopyala. Uygulamayı ilk açışında "Safari'deki kaydımı getir"e, sonra çıkan "Yapıştır"a dokun.</p></div><button class="dug ana" data-a="kayitKopyala">${ikon('kopya')}Kaydımı kopyala</button></div>` : ''}</div>`);
+  ${iosMu() && S ? `<div class="kart kurKayit"><div class="bos"><h3>Kaydını yanında götür</h3><p class="k">Şimdi kopyala. Uygulamayı ilk açışında "Safari'deki kaydımı getir"e, sonra çıkan "Yapıştır"a dokun.</p></div><button class="dug ana" data-a="kayitKopyala">${ikon('kopya')}Kaydımı kopyala</button></div>` : ''}</div>`));
 }
 
 const UYG_EYLEM = {

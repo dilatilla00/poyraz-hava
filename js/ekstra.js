@@ -40,7 +40,7 @@ function gazeteCiz() {
   <div class="gOrta">${d.map(h => `<article>${resimKutu(h.resim, 'gKucuk')}<div><h3>${kac(h.baslik)}</h3><p>${kac(h.metin)}</p></div></article>`).join('')}
   ${G.yorum.length ? `<article class="gYorum">${G.yorum.slice(0, 1).map(y => `${yuz(y.yuz)}<div><p>"${y.m}"</p><small>${y.ad}, ${HATLAR[y.hat].ad} yolcusu ${yildizlar(y.y)}</small></div>`).join('')}</article>` : ''}</div>
   <aside><h3>Dünün hesabı</h3><div class="hesap">${satir('Bilet ve yük', b.bilet)}${satir('Yakıt', -b.yakit)}${satir('Maaşlar', -b.maas)}${b.anl ? satir('Anlaşmalar', b.anl) : ''}${satir(b.diger + (b.anl || 0) > 0 ? 'Diğer gider' : 'Yan gelir', -b.diger - (b.anl || 0))}<div class="top ${net < 0 ? 'eksi' : ''}"><span>Kalan</span><b>${para(net, 1)}</b></div></div>
-  <p class="gNot">${Math.round(b.yolcu).toLocaleString('tr-TR')} yolcu, ${b.sefer} sefer.${o ? ` <b>Bugün ${o.ad}.</b>` : G.yarin ? ` ${G.yarin.gun === 1 ? 'Yarın' : G.yarin.gun + ' gün sonra'} <b>${G.yarin.ad}</b>.` : ''}</p>
+  <p class="gNot">${Math.round(b.yolcu).toLocaleString(YEREL())} yolcu, ${b.sefer} sefer.${o ? ` <b>Bugün ${o.ad}.</b>` : G.yarin ? ` ${G.yarin.gun === 1 ? 'Yarın' : G.yarin.gun + ' gün sonra'} <b>${G.yarin.ad}</b>.` : ''}</p>
   <button class="dug ana" data-a="gazeteKapat">${ikon('gunes')}Güne başla</button><button class="gKapali" data-a="gazeteAyar" aria-pressed="${S.gazeteAc}">${ikon(S.gazeteAc ? 'tamam' : 'carpi')}${S.gazeteAc ? 'Her sabah açılsın' : 'Kendiliğinden açılmıyor'}</button></aside></div></div>`;
 }
 
@@ -55,7 +55,7 @@ function kutlaCiz() {
     // Her türden birer tane göster, yer kalırsa ikincilere geç
     const l = [
       a.u.map(k => `<div class="kart yeni"><span class="yRes" style="${g('apron-day')}">${ucakImg(k, S.renk, 1, 0)}</span><b>${UCAKLAR[k].ad}</b><small>${UCAKLAR[k].not}</small></div>`),
-      a.s.map(k => kart('anlasma/' + k, SPONSOR[k].ad, SPONSOR[k].dal)), a.h.map(k => kart(HATLAR[k].resim, HATLAR[k].ad + ' hattı', HATLAR[k].km.toLocaleString('tr-TR') + ' km')),
+      a.s.map(k => kart('anlasma/' + k, SPONSOR[k].ad, SPONSOR[k].dal)), a.h.map(k => kart(HATLAR[k].resim, HATLAR[k].ad + ' hattı', HATLAR[k].km.toLocaleString(YEREL()) + ' km')),
       a.m.map(i => kart('merkez/' + i, MERKEZLER[i].ad, 'Yeni genel merkez')), a.y.map(k => kart('menu/' + k, YATIRIM[k].ad, YATIRIM[k].etki)),
       a.o.map(k => `<div class="kart yeni"><span class="yRes yLogo" style="background:${ORTAK[k].renk}">${ikon(ORTAK_IKON[k])}</span><b>${ORTAK[k].ad}</b><small>${ORTAK[k].etki}</small></div>`),
       a.p.map(k => kart('patron/' + k, PATRON[k].ad, PATRON[k].not)), a.z.map(k => kart('muze/' + k, MUZE[k].ad, 'Müzene yakışır')),
@@ -65,7 +65,7 @@ function kutlaCiz() {
     ic = R[4].map(t => `<div class="kart yeni"><span class="yRes" style="${g('apron-day')}">${ucakImg(t, R[3], 1, 0)}</span><b>${UCAKLAR[t].ad}</b><small>Hat vermeni bekliyor</small></div>`).join('');
   } else if (K.tur !== 'son') [ust, baslik, alt, ic] = anlasmaKutla(K);
   else {
-    ust = `<div class="madalyon">${ikon('yildiz')}</div>`; baslik = 'Gökyüzü artık senin'; alt = `Bütün rakiplerini satın aldın, patron. ${S.gun} günde ${Math.round(S.sayac.yolcu).toLocaleString('tr-TR')} yolcu taşıdın, ${Math.round(S.sayac.km / 40075).toLocaleString('tr-TR')} kez dünyanın çevresini dolaştın.`;
+    ust = `<div class="madalyon">${ikon('yildiz')}</div>`; baslik = 'Gökyüzü artık senin'; alt = `Bütün rakiplerini satın aldın, patron. ${S.gun} günde ${Math.round(S.sayac.yolcu).toLocaleString(YEREL())} yolcu taşıdın, ${Math.round(S.sayac.km / 40075).toLocaleString(YEREL())} kez dünyanın çevresini dolaştın.`;
     ic = ['serce', 'kirlangic', 'albatros'].map(t => `<div class="kart yeni"><span class="yRes" style="${g('apron-dusk')}">${ucakImg(t, S.renk, 1, 1, S.desen)}</span><b>${UCAKLAR[t].ad}</b><small>${S.filo.filter(u => u.tip === t).length} tane sende</small></div>`).join('');
   }
   return `${konfeti()}<div class="kutla" role="dialog" aria-label="${baslik}">${ust}<h2 class="dar">${kac(baslik)}</h2><p>${alt}</p><div class="yeniler">${ic}</div><button class="dug ana" data-a="kutlaKapat">${K.tur === 'son' ? 'Uçmaya devam et' : 'Devam et'}</button></div>`;
@@ -84,7 +84,7 @@ const ROZET_SAY = () => Object.keys(S.rozet).length;
 const EK_PANEL = {
   sirket: () => {
     const n = seviye(), a = seviyeSinir(n), b = seviyeSinir(n + 1), sk = H.sirketSekme || 'rozet';
-    const say = (v, ad) => `<div><div class="dar">${v}</div><div class="k">${ad}</div></div>`, bin = x => x >= 1e6 ? ondalik(x / 1e6, 1) + ' Mn' : Math.round(x).toLocaleString('tr-TR');
+    const say = (v, ad) => `<div><div class="dar">${v}</div><div class="k">${ad}</div></div>`, bin = x => x >= 1e6 ? ondalik(x / 1e6, 1) + ' Mn' : Math.round(x).toLocaleString(YEREL());
     const ust = `<div class="kart sirketUst"><div class="sat"><span class="sLogo">${LOGO(RENKLER[S.renk][0])}</span><div class="bos"><div class="sat ara"><b>${n}. seviye, ${lig()} ligi</b><span class="k">${n >= 30 ? 'En üst' : bin(S.sayac.yolcu - a) + ' / ' + bin(b - a) + ' yolcu'}</span></div>${cubuk('seviye', 'var(--sari)')}</div></div><div class="sayilar">${say(bin(S.sayac.yolcu), 'yolcu')}${say(bin(S.sayac.sefer), 'sefer')}${say(bin(S.sayac.km), 'km')}${say(bin(S.sayac.yuk), 'ton yük')}${say(bin(S.sayac.anlasma), 'anlaşma')}${say(prestij(), 'prestij')}</div></div><div class="bolme" style="flex-shrink:0">${[['rozet', 'Rozetler, ' + ROZET_SAY() + '/' + ROZETLER.length], ['yorum', 'Yorumlar'], ['takvim', 'Takvim']].map(([k, t]) => `<button data-a="sirketSekme:${k}" class="${sk === k ? 'sec' : ''}">${t}</button>`).join('')}</div>`;
     const ic = sk === 'rozet' ? `${S.kupa.length ? `<div class="kart kupaD"><b>Kupa dolabı</b><div>${S.kupa.slice(-9).map(x => `<span style="--r:${SPONSOR[x.k].renk}" role="img" aria-label="${SPONSOR[x.k].ad}, ${x.gun}. gün">${ikon('kupa')}</span>`).join('')}</div></div>` : ''}<div class="rozetler">${ROZETLER.slice().sort((x, y) => !!S.rozet[y.k] - !!S.rozet[x.k]).map(r => { const v = S.rozet[r.k], [s, m] = r.bak(S), gizli = r.k === 'kedi' && !v; return `<div class="kart roz ${v ? 'var' : ''}"><span>${ikon(gizli ? 'soru' : r.ikon)}</span><b>${gizli ? 'Gizli rozet' : r.ad}</b><small>${gizli ? 'Bir olayda saklı' : r.not}</small>${v ? `<em>${v}. gün</em>` : `<div class="cubuk"><i style="width:${100 * Math.min(1, Math.max(0, s) / m)}%"></i></div>`}</div>`; }).join('')}</div>`
       : sk === 'yorum' ? (S.yorum.length ? S.yorum.slice().reverse().map(y => `<div class="kart yorum">${yuz(y.yuz)}<div class="bos"><div class="sat ara"><b>${y.ad}</b>${yildizlar(y.y)}</div><p>${y.m}</p><small class="k">${HATLAR[y.hat].ad} yolcusu</small></div></div>`).join('') : '<p class="k" style="font-size:1.4rem;line-height:2rem">Yolcular uçtukça yorumları burada birikir.</p>')

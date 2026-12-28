@@ -97,7 +97,7 @@ const ANL_PANEL = {
 const macYaz = m => SPONSOR[m.k].is === 'set' ? (m.b + m.r + 1) + '. set' : Math.min(90, Math.floor(m.dk)) + "'";
 const ANL_CANLI = {
   macDk: k => { const m = macBul(k); return m ? macYaz(m) : 'Bitti'; }, macSkor: k => { const m = macBul(k); return m ? m.b + ' - ' + m.r : ''; }, macRakip: k => { const m = macBul(k); return m ? m.rakip : ''; },
-  isKalan: i => { const o = S.isler[i]; return o ? gunYaz(o.kalan) : ''; }, isSay: i => { const o = S.isler[i]; return o ? Math.min(o.n, Math.round(o.v)).toLocaleString('tr-TR') + ' / ' + o.n.toLocaleString('tr-TR') : ''; }, teklifKalan: i => { const o = S.isTeklif[i]; return o ? gunYaz(o.kalan) : ''; },
+  isKalan: i => { const o = S.isler[i]; return o ? gunYaz(o.kalan) : ''; }, isSay: i => { const o = S.isler[i]; return o ? Math.min(o.n, Math.round(o.v)).toLocaleString(YEREL()) + ' / ' + o.n.toLocaleString(YEREL()) : ''; }, teklifKalan: i => { const o = S.isTeklif[i]; return o ? gunYaz(o.kalan) : ''; },
 };
 const ANL_EN = { is: i => { const o = S.isler[i]; return o && o.n ? 100 * Math.min(1, o.v / o.n) : 0; } };
 const anlasmaImza = () => [H.anlSekme, H.holSekme, S.merkez, Object.keys(S.muze).length, Object.keys(S.patron).length, Object.keys(S.ortak).map(k => k + (S.ortak[k].kalan || '')), Object.keys(S.sponsor).map(k => k + S.sponsor[k].seri.length + S.sponsor[k].moral), S.canli.map(m => m.k), S.isTeklif.map(o => o.firma + o.odul + !!o.pazar), S.isler.map(o => o.firma + o.tur + isTutuyor(o))].join('~');

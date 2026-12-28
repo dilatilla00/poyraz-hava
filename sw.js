@@ -2,7 +2,7 @@
 // Çekirdek (sayfa, kod, stil) her açılışta birlikte tazelenir: ya hepsi yeni gelir ya da eldeki sürüm açılır, karışmaz.
 // Görseller eldekinden gösterilir, arkada tazelenir. Yeni görsel eklenince GORSEL listesine de yaz.
 const DEPO = 'poyraz-1', BEKLE = 3000;
-const CEKIRDEK = ['./', 'css/oyun.css', 'manifest.json', 'js/cizim.js', 'js/cizim2.js', 'js/veri.js', 'js/motor.js', 'js/anlasma.js', 'js/olaylar.js', 'js/ekstra.js', 'js/anlasma-ekran.js', 'js/uygulama.js', 'js/hakkinda.js', 'js/arayuz.js'];
+const CEKIRDEK = ['./', 'css/oyun.css', 'manifest.json', 'js/ingilizce.js', 'js/dil.js', 'js/cizim.js', 'js/cizim2.js', 'js/veri.js', 'js/motor.js', 'js/anlasma.js', 'js/olaylar.js', 'js/ekstra.js', 'js/anlasma-ekran.js', 'js/uygulama.js', 'js/hakkinda.js', 'js/arayuz.js'];
 const GORSEL = [
   'gorsel/adana.svg',
   'gorsel/amsterdam.svg',

@@ -27,6 +27,8 @@
 <div id="katman"></div>
 <div id="bildirim" aria-live="polite"></div>
 <div id="cevir"><div class="telefon"></div><p>Ekranı yan çevir</p><button data-a="dikey">Böyle devam et</button></div>
+<script src="js/ingilizce.js"></script>
+<script src="js/dil.js"></script>
 <script src="js/cizim.js"></script>
 <script src="js/cizim2.js"></script>
 <script src="js/veri.js"></script>
@@ -44,7 +46,9 @@ addEventListener('load', function () {
   var k = document.getElementById('katman');
   if (k.innerHTML) { try { sessionStorage.removeItem('poyraz-tekrar'); } catch (e) {} return; }
   try { if (!sessionStorage.getItem('poyraz-tekrar')) { sessionStorage.setItem('poyraz-tekrar', '1'); location.reload(); return; } } catch (e) {}
-  k.innerHTML = '<div class="yuklenmedi"><h2 class="dar">Oyun tam açılmadı</h2><p>Bir parçası gelmedi. Kaydın duruyor.</p><button class="dug ana" onclick="location.reload()">Tekrar dene</button></div>';
+  var d = !/^tr/i.test(navigator.language) ? 'en' : 'tr'; try { d = localStorage.getItem('poyraz-dil') || d; } catch (e) {}
+  var m = d === 'en' ? ['The game did not fully load', 'A piece is missing. Your save is safe.', 'Try again'] : ['Oyun tam açılmadı', 'Bir parçası gelmedi. Kaydın duruyor.', 'Tekrar dene'];
+  k.innerHTML = '<div class="yuklenmedi"><h2 class="dar">' + m[0] + '</h2><p>' + m[1] + '</p><button class="dug ana" onclick="location.reload()">' + m[2] + '</button></div>';
 });
 </script>
 </body>
