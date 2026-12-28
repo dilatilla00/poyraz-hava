@@ -1,10 +1,18 @@
 // Oyunu telefona uygulama gibi kurma: yükleme düğmesi, adımlar, kayıt taşıma, internetsiz açılış
+// App Store uygulamasının içindeysek kabuk bunu doldurur: { surum, titresim }. Tarayıcıda ve ana ekrana eklenmiş oyunda yoktur.
+const YERLI = window.POYRAZ_YERLI || null;
+const yerliGonder = m => { if (YERLI) webkit.messageHandlers.oyun.postMessage(m); };
+// Titreşim yalnız iPhone uygulamasında var: 'dokun', 'iyi', 'kotu'
+const titre = tur => { if (YERLI && YERLI.titresim && !(S && S.titresim === false)) yerliGonder({ is: 'titre', tur }); };
+// Kazanılan rozetler Game Center'a başarı olarak gider, kabuk yalnız eksik olanları yollar
+const rozetYolla = yeni => { if (S) yerliGonder({ is: 'rozet', hepsi: Object.keys(S.rozet), yeni: yeni || '' }); };
 let kurOnay = null; // tarayıcının kendi yükleme penceresi (Android ve bilgisayarda Chrome)
 Object.assign(IKON, {
   indir: '<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>',
   paylas: '<path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/>',
   ucNokta: '<g fill="currentColor"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></g>',
   artiKare: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+  titresim: '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.500 8v8M1.500 10v4M19.500 8v8M22.500 10v4"/>',
   kopya: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
 });
 const KAYIT_ETIKET = 'POYRAZ:';
@@ -13,7 +21,7 @@ const iosMu = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.p
 const kurulur = () => !uygulamaMi() && (!!kurOnay || matchMedia('(pointer:coarse)').matches);
 const kurDug = () => kurulur() ? `<button class="kapa kurHap" data-a="kur">${ikon('indir')}Telefona yükle</button>` : '';
 // iPhone'da ana ekrandaki uygulama Safari'nin kaydını göremez, oyuncu kaydını kendi taşır
-const yapistirDug = () => uygulamaMi() && iosMu() && !S ? `<button class="dug" data-a="kayitYapistir">${ikon('kopya')}Safari'deki kaydımı getir</button>` : '';
+const yapistirDug = () => uygulamaMi() && !YERLI && iosMu() && !S ? `<button class="dug" data-a="kayitYapistir">${ikon('kopya')}Safari'deki kaydımı getir</button>` : '';
 
 function kurCiz() {
   H.menu = 'kur';
@@ -56,4 +64,4 @@ const UYG_EYLEM = {
 const menuTazele = () => { if (H.menu === 'ana' && $('#sahne').hidden) anaMenu(); };
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); kurOnay = e; menuTazele(); });
 addEventListener('appinstalled', () => { kurOnay = null; bildir('Oyun ana ekranına eklendi.', 'iyi'); menuTazele(); });
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { /* internetsiz açılış olmaz, oyun yine çalışır */ }));
+if (!YERLI && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { /* internetsiz açılış olmaz, oyun yine çalışır */ }));

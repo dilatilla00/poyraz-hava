@@ -26,7 +26,7 @@
 </div>
 <div id="katman"></div>
 <div id="bildirim" aria-live="polite"></div>
-<div id="cevir"><div class="telefon"></div><p>Telefonunu yan çevir</p><button data-a="dikey">Böyle devam et</button></div>
+<div id="cevir"><div class="telefon"></div><p>Ekranı yan çevir</p><button data-a="dikey">Böyle devam et</button></div>
 <script src="js/cizim.js"></script>
 <script src="js/cizim2.js"></script>
 <script src="js/veri.js"></script>
@@ -36,6 +36,7 @@
 <script src="js/ekstra.js"></script>
 <script src="js/anlasma-ekran.js"></script>
 <script src="js/uygulama.js"></script>
+<script src="js/hakkinda.js"></script>
 <script src="js/arayuz.js"></script>
 <script>
 // Bağlantı koparsa bir dosya eksik gelebilir. Önce bir kez kendiliğinden yenile, olmazsa düğme göster.
@@ -43,7 +44,7 @@ addEventListener('load', function () {
   var k = document.getElementById('katman');
   if (k.innerHTML) { try { sessionStorage.removeItem('poyraz-tekrar'); } catch (e) {} return; }
   try { if (!sessionStorage.getItem('poyraz-tekrar')) { sessionStorage.setItem('poyraz-tekrar', '1'); location.reload(); return; } } catch (e) {}
-  k.innerHTML = '<div class="yuklenmedi"><h2 class="dar">Bağlantı koptu</h2><p>Oyunun bir parçası gelmedi. Kaydın duruyor.</p><button class="dug ana" onclick="location.reload()">Tekrar dene</button></div>';
+  k.innerHTML = '<div class="yuklenmedi"><h2 class="dar">Oyun tam açılmadı</h2><p>Bir parçası gelmedi. Kaydın duruyor.</p><button class="dug ana" onclick="location.reload()">Tekrar dene</button></div>';
 });
 </script>
 </body>

@@ -1,0 +1,22 @@
+/* Gizlilik ve destek sayfaları. Oyunun kendisi oyun.css kullanır. */
+@font-face{font-family:Barlow;font-weight:500;src:url(../yazi/barlow-latin-500-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212}
+@font-face{font-family:Barlow;font-weight:700;src:url(../yazi/barlow-latin-700-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212}
+@font-face{font-family:Barlow;font-weight:500;src:url(../yazi/barlow-latin-ext-500-normal.woff2);font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+20A0-20C0}
+@font-face{font-family:Barlow;font-weight:700;src:url(../yazi/barlow-latin-ext-700-normal.woff2);font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+20A0-20C0}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:#15171B;color:#E4E8EE;font:500 18px/1.6 Barlow,system-ui,sans-serif}
+header,main{max-width:720px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left))}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+header>a{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;color:#fff;text-decoration:none}
+header img{border-radius:11px}
+nav{display:flex;gap:20px}
+a{color:#FF9A52}
+main{padding-bottom:64px}
+h1{font-size:34px;line-height:1.15;color:#fff;margin:16px 0 8px}
+h2{font-size:21px;line-height:1.3;color:#fff;margin:28px 0 4px}
+p{margin:0 0 12px;text-wrap:pretty}
+.tarih{color:#AEB6C2}
+section{border-top:1px solid #3A414D;margin-top:40px;padding-top:20px}
+.dugme{display:inline-block;background:#FF7A1A;color:#1B0F05;font-weight:700;text-decoration:none;border-radius:12px;padding:8px 18px;margin-left:6px}
+@media (max-width:480px){.dugme{display:block;text-align:center;margin:12px 0 0}}
