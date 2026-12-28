@@ -197,6 +197,7 @@ function inis(u) {
   if (seviye() > once) duyur('seviye', seviye());
 }
 function hatAta(u, k) {
+  if (k && !S.hatlar[k]) return 'Önce bu hattı açman gerekiyor.';
   if (k && !ulasir(u.tip, k)) return 'Bu uçağın menzili ' + HATLAR[k].ad + ' için yetmiyor.';
   if (u.durum === 'ucus') { if (k === u.hat) delete u.yeniHat; else u.yeniHat = k; } else { u.hat = k; u.yon = 0; if (u.durum === 'yerde') u.sure = u.kalan = Math.max(15, u.kalan); }
   return null;

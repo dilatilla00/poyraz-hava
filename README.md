@@ -15,6 +15,10 @@ Havalimanı Simülatörü: tek pervaneli uçakla başlayıp kendi havayolunu kur
 - Sabah gazetesi, yolcu yorumları, 39 olay, 33 rozet, 31 hedef
 - Satın alınabilen rakip havayolları
 
+## Telefona yükleme
+
+Oyunun linkini telefonda aç. iPhone'da Safari'de Paylaş, Ana Ekrana Ekle; Android'de Chrome'da menüden Ana ekrana ekle. Ana menüdeki "Telefona yükle" düğmesi adımları gösterir. Bir kez açıldıktan sonra internetsiz de çalışır.
+
 ## Çalıştırma
 
 Kurulum gerekmez. Klasörde basit bir sunucu başlat:
@@ -34,6 +38,8 @@ Sonra tarayıcıda `http://localhost:8000` adresini aç.
 - `js/olaylar.js`: olaylar, yolcu yorumları ve gazete haberleri
 - `js/arayuz.js`: ekranlar
 - `js/ekstra.js`: gazete, kutlama, şirket, lig ve özel sefer ekranları
+- `js/uygulama.js`: telefona yükleme ve kayıt taşıma
+- `sw.js`: internetsiz açılış. Yeni görsel ya da kod dosyası eklenince buradaki listeye de yazılmalı
 - `js/cizim.js`, `js/cizim2.js`: çizimler, uçaklar ve haritalar
 - `gorsel/`, `yazi/`, `css/`: görseller, yazı tipleri ve stil
 

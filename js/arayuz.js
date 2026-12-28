@@ -16,6 +16,34 @@ const vakit = () => S.dk >= 360 && S.dk < 1020 ? 'day' : S.dk >= 1020 && S.dk < 
 const cizimImg = (ad, stil = '') => `<img alt="" src="gorsel/menu/${ad}.svg" ${stil ? `style="${stil}"` : ''}>`;
 // Ekran baştan çizilince hareketli çizimler kaldığı yerden sürsün diye
 const devam = (sure, kay = 0) => `animation-delay:-${((performance.now() / 1000 + kay) % sure).toFixed(2)}s`;
+// Ekranı silip baştan yazmadan yalnız değişen parçaları yeniler. Silinince resimler telefonda bir an kaybolup geri geliyor.
+const kimlik = e => e.nodeType === 1 ? [e.nodeName, e.getAttribute('class') || '', e.getAttribute('src') || '', e.dataset && e.dataset.a || ''].join('|') : '#' + e.nodeType;
+const ayniTur = (e, n) => e.nodeType === n.nodeType && e.nodeName === n.nodeName && (e.nodeName !== 'IMG' || e.getAttribute('src') === n.getAttribute('src'));
+function parcaYaz(e, n) {
+  if (n.nodeType !== 1) { if (e.data !== n.data) e.data = n.data; return; }
+  const suren = e.getAttribute('class') === n.getAttribute('class') && /animation-delay/.test(e.getAttribute('style')) && /animation-delay/.test(n.getAttribute('style'));
+  for (const a of [...e.attributes]) if (!n.hasAttribute(a.name)) e.removeAttribute(a.name);
+  for (const a of n.attributes) if ((a.name === 'style' && e.ilkStil !== undefined ? e.ilkStil : e.getAttribute(a.name)) !== a.value) {
+    if (a.name === 'style' && e.ilkStil !== undefined) e.ilkStil = a.value;
+    const gecikme = suren && a.name === 'style' && e.style.animationDelay; // süren hareket yerinden oynamasın
+    e.setAttribute(a.name, a.value); if (gecikme) e.style.animationDelay = gecikme;
+  }
+  if (e.nodeName === 'INPUT') { if (e.value !== n.value) e.value = n.value; return; }
+  cocukYaz(e, n);
+}
+function cocukYaz(e, n) {
+  const eski = [...e.childNodes], yeni = [...n.childNodes], ek = eski.map(kimlik), yk = yeni.map(kimlik); let p = 0;
+  yeni.forEach((y, i) => {
+    if (p < eski.length && ek[p] !== yk[i]) {
+      const q = ek.indexOf(yk[i], p), sonra = yk.indexOf(ek[p], i) > 0;
+      if (q > 0 && !sonra) while (p < q) eski[p++].remove();
+      else if (sonra || !ayniTur(eski[p], y)) { e.insertBefore(y, eski[p]); if (!sonra) eski[p++].remove(); return; }
+    }
+    if (p < eski.length) parcaYaz(eski[p++], y); else e.append(y);
+  });
+  while (p < eski.length) eski[p++].remove();
+}
+function yaz(e, html) { const t = document.createElement('template'); t.innerHTML = html; cocukYaz(e, t.content); }
 const g = (ad) => `background-image:url(gorsel/${ad}.svg)`;
 const LOGO = c => `<svg class="logo" role="img" aria-label="Şirket logosu" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M9 33V7" stroke="#2B303A" stroke-width="3" stroke-linecap="round"/><path d="M11 8L17 9.200V20.800L11 22ZM23 10.400L29 11.600V18.400L23 19.600Z" fill="${c}"/><path d="M17 9.200L23 10.400V19.600L17 20.800ZM29 11.600L34 12.600V17.400L29 18.400Z" fill="${c}" opacity=".32"/></svg>`;
 
@@ -68,12 +96,14 @@ const EN = {
   razi: i => razi(H.sehir, +i, S.hatlar[H.sehir].fiyat) * 100,
   seviye: () => { const n = seviye(), a = seviyeSinir(n), b = seviyeSinir(n + 1); return 100 * (S.sayac.yolcu - a) / (b - a); },
 };
+// Canlı değişen öğenin çizildiği andaki stili. Aynısı ikinci kez yazılırsa telefon arka plan resmini yeniden istiyor.
+const stilTut = e => { if (e.ilkStil === undefined) e.ilkStil = e.getAttribute('style') || ''; return e.style; };
 function canliGuncelle() {
   document.querySelectorAll('[data-c]').forEach(e => { const [k, a] = e.dataset.c.split(':'), t = String(CANLI[k](a)); if (e.textContent !== t) { e.textContent = t; if (k === 'tNet' || k === 'bugun') e.classList.toggle('kirmizi', t[0] === '−'); } });
-  document.querySelectorAll('[data-w]').forEach(e => { const [k, a] = e.dataset.w.split(':'); e.style.width = sinirla(EN[k](a), 0, 100).toFixed(1) + '%'; });
+  document.querySelectorAll('[data-w]').forEach(e => { const [k, a] = e.dataset.w.split(':'); stilTut(e).width = sinirla(EN[k](a), 0, 100).toFixed(1) + '%'; });
   document.querySelectorAll('[data-kus]').forEach(e => { const u = uc(e.dataset.kus); if (!u || !ucuyorMu(u)) return; const [k, r, geri] = ucakYer(u), [x, y, a] = yolNokta(k, r); e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + (geri ? 180 : 0)).toFixed(0)})`); });
   document.querySelectorAll('[data-rakip]').forEach(e => { const [k, n] = e.dataset.rakip.split(':'), tur = 2.4 * ucusSuresi('kirlangic', k), f = ((S.gun * 1440 + S.dk + n * 137) % tur) / tur * 2, [x, y, a] = yolNokta(k, f < 1 ? f : 2 - f); e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + (f < 1 ? 0 : 180)).toFixed(0)}) scale(.7)`); });
-  const go = gokOran(); document.querySelectorAll('[data-gok]').forEach(e => { e.style.opacity = (go[e.dataset.gok] * (e.dataset.kat || 1)).toFixed(2); });
+  const go = gokOran(); document.querySelectorAll('[data-gok]').forEach(e => { stilTut(e).opacity = (go[e.dataset.gok] * (e.dataset.kat || 1)).toFixed(2); });
 }
 const C = (k, sinif = '') => `<span data-c="${k}" class="${sinif}">${CANLI[k.split(':')[0]](k.split(':')[1])}</span>`;
 const cubuk = (k, renk) => `<div class="cubuk"><i data-w="${k}" style="width:${sinirla(EN[k.split(':')[0]](k.split(':')[1]), 0, 100)}%${renk ? ';background:' + renk : ''}"></i></div>`;
@@ -83,11 +113,11 @@ const MENU = [['ev', 'merkez', 'Merkez'], ['harita', 'hatlar', 'Hatlar'], ['ucak
 const uyariSay = k => k === 'ev' ? S.olaylar.length : k === 'harita' ? Object.keys(S.hatlar).filter(h => !donusYapan(h).length).length : k === 'ucak' ? S.filo.filter(u => !u.hat && u.durum !== 'ozel' || u.kond < 50).length : k === 'ihale' ? S.ozel.filter(o => S.filo.some(u => !ozelUygun(o, u))).length : k === 'anlasma' ? S.isTeklif.length + S.isler.filter(o => !isTutuyor(o)).length : 0;
 function kabuk() {
   const n = seviye(), hv = hava('IST'), og = ozelGun();
-  $('#ray').innerHTML = MENU.map(([k, i, ad]) => { const s = uyariSay(k); return `<button data-a="git:${k}" class="${H.ekran === k ? 'sec' : ''}" ${H.ekran === k ? 'aria-current="page"' : ''}>${cizimImg(i)}<span>${ad}</span>${s ? `<b class="rozet" aria-label="${s} iş bekliyor">${s}</b>` : ''}</button>`; }).join('');
-  $('#ust').innerHTML = `<button class="amblem" data-a="panel:sirket" aria-label="Şirketin, ${n}. seviye" style="background:conic-gradient(var(--sari) ${EN.seviye().toFixed(0)}%,#454D5B 0)">${LOGO(RENKLER[S.renk][0])}<b>${n}</b></button><div style="width:13rem;min-width:0"><h1 class="kes">${kac(S.ad)} Hava</h1><div class="k kes">${lig()} ligi</div></div><span class="bos"></span>
+  yaz($('#ray'), MENU.map(([k, i, ad]) => { const s = uyariSay(k); return `<button data-a="git:${k}" class="${H.ekran === k ? 'sec' : ''}" ${H.ekran === k ? 'aria-current="page"' : ''}>${cizimImg(i)}<span>${ad}</span>${s ? `<b class="rozet" aria-label="${s} iş bekliyor">${s}</b>` : ''}</button>`; }).join(''));
+  yaz($('#ust'), `<button class="amblem" data-a="panel:sirket" aria-label="Şirketin, ${n}. seviye" style="background:conic-gradient(var(--sari) ${EN.seviye().toFixed(0)}%,#454D5B 0)">${LOGO(RENKLER[S.renk][0])}<b>${n}</b></button><div style="width:13rem;min-width:0"><h1 class="kes">${kac(S.ad)} Hava</h1><div class="k kes">${lig()} ligi</div></div><span class="bos"></span>
   <button class="takvim" data-a="takvim" aria-label="Takvimi aç, hava ${hv.ad}"><span class="tHava" style="color:${hv.renk}">${ikon(havaIkon(S.hava.IST))}<small>${sicaklik('IST')}°</small></span><span><span class="dar" style="font-size:2.1rem;display:block">${C('saat')}</span><span class="k kes" ${og ? 'style="color:var(--sari)"' : ''}>${og ? og.ad : S.gun + '. gün, ' + AYLAR[ay()]}</span></span></button>
   <div class="hiz" role="group" aria-label="Oyun hızı">${[[0, ikon('dur')], [1, '1x'], [3, '3x'], [6, '6x']].map(([h, t]) => `<button data-a="hiz:${h}" class="${S.hiz === h ? 'sec' : ''}" aria-label="${h ? h + ' kat hız' : 'Duraklat'}" aria-pressed="${S.hiz === h}">${t}</button>`).join('')}</div>
-  <button class="kasa dar" data-a="panel:banka" aria-label="Kasa, bankayı aç"><i class="lira">₺</i><span data-c="paraSade">${CANLI.paraSade()}</span></button><button class="kapa disli" data-a="panel:ayar" aria-label="Ayarlar">${ikon('ayar')}</button>`;
+  <button class="kasa dar" data-a="panel:banka" aria-label="Kasa, bankayı aç"><i class="lira">₺</i><span data-c="paraSade">${CANLI.paraSade()}</span></button><button class="kapa disli" data-a="panel:ayar" aria-label="Ayarlar">${ikon('ayar')}</button>`);
 }
 
 // --- 1. Merkez ---
@@ -240,7 +270,7 @@ function ihaleCiz() {
 let girisRenk = 0, girisDesen = 0;
 const GECIT = [['leylek', 4, 2, 'Zirve', 9, 13, 34, 0], ['serce', 0, 4, 'Keklik', 20, 7, 46, 21], ['ebabil', 6, 6, 'Lodos', 5, 6, 27, 9]];
 const sahneArka = ic => `<div class="giris"><i class="yildizTozu"></i><img alt="" class="bulut" src="gorsel/bulut.svg" style="top:8%;width:24%;opacity:.4;${devam(90)}"><img alt="" class="bulut" src="gorsel/bulut.svg" style="top:26%;width:14%;opacity:.3;animation-duration:64s;${devam(64, 30)}">${GECIT.map(([t, r, ds, ad, ust, en, sure, kay]) => `<img alt="" class="gecen" style="top:${ust}%;width:${en}%;animation-duration:${sure}s;${devam(sure, kay)}" src="${ucakResim(t, r, 0, 1, ad, ds)}">`).join('')}${ic}</div>`;
-const sagUst = () => `<div class="sagUst"><button class="kapa" data-a="menuSes" aria-label="${H.sesKapali ? 'Sesi aç' : 'Sesi kapat'}">${ikon(H.sesKapali ? 'sessiz' : 'ses')}</button><button class="kapa" data-a="tamEkran" aria-label="Tam ekran">${ikon('tam')}</button></div>`;
+const sagUst = ek => `<div class="sagUst">${ek || ''}<button class="kapa" data-a="menuSes" aria-label="${H.sesKapali ? 'Sesi aç' : 'Sesi kapat'}">${ikon(H.sesKapali ? 'sessiz' : 'ses')}</button>${uygulamaMi() || !document.documentElement.requestFullscreen ? '' : `<button class="kapa" data-a="tamEkran" aria-label="Tam ekran">${ikon('tam')}</button>`}</div>`;
 const baslikLogo = r => `<div class="isim">${LOGO(RENKLER[r][0])}<div><h1 class="dar">Poyraz Hava</h1><p>Havalimanı Simülatörü</p></div></div>`;
 function anaMenu() {
   H.menu = 'ana'; H.gazete = false; H.kutla = []; $('#sahne').hidden = true; if (S) { girisRenk = S.renk; girisDesen = S.desen; }
@@ -248,7 +278,7 @@ function anaMenu() {
   $('#katman').innerHTML = sahneArka(`<img class="ucak" alt="" src="${en ? ucakU(en, 1, 1) : ucakResim('kirlangic', girisRenk, 1, 1, 'Poyraz', girisDesen)}">
   <div class="menuSol">${baslikLogo(girisRenk)}
   ${S ? `<button class="dug ana dev" data-a="devam">${ikon('oynat')}<span><b>Devam et</b><small>${kac(S.ad)} Hava, ${S.gun}. gün, ${S.filo.length} uçak, ${para(S.para)}</small></span></button><button class="dug" data-a="yeniForm">${ikon('kalkis')}Yeni şirket kur</button>` : `<button class="dug ana dev" data-a="yeniForm">${ikon('kalkis')}<span><b>Oyuna başla</b><small>Şirketini kur, ilk uçağını uçur</small></span></button>`}
-  <button class="dug" data-a="nasil">${ikon('soru')}Nasıl oynanır?</button></div>${sagUst()}`);
+  <button class="dug" data-a="nasil">${ikon('soru')}Nasıl oynanır?</button>${yapistirDug()}</div>${sagUst(kurDug())}`);
 }
 function girisCiz() {
   H.menu = 'yeni'; $('#sahne').hidden = true; const ad = kac(($('#ad') || {}).value || 'Poyraz');
@@ -272,14 +302,17 @@ function ciz(zorla) {
   if ((zorla || im !== sonImza) && !surukle) {
     sonImza = im;
     const kay = [...document.querySelectorAll('#icerik .kaydir, #icerik .serit')].map(e => [e.scrollTop, e.scrollLeft]), once = $('#icerik').dataset.e;
-    kabuk(); $('#icerik').innerHTML = EKRAN[H.ekran](); $('#icerik').dataset.e = H.ekran;
+    kabuk(); if (once === H.ekran) yaz($('#icerik'), EKRAN[H.ekran]()); else $('#icerik').innerHTML = EKRAN[H.ekran](); $('#icerik').dataset.e = H.ekran;
     if (once === H.ekran) document.querySelectorAll('#icerik .kaydir, #icerik .serit').forEach((e, i) => { if (kay[i]) { e.scrollTop = kay[i][0]; e.scrollLeft = kay[i][1]; } });
   }
   canliGuncelle();
 }
 function katmanCiz() {
   const k = $('#katman'), kay = k.querySelector('.kaydir'), y = kay ? kay.scrollTop : 0;
-  k.innerHTML = H.iflas ? iflasCiz() : H.A ? ihaleCiz() : H.kutla.length ? kutlaCiz() : H.gazete ? gazeteCiz() : H.P ? masaCiz() : H.D ? donatCiz() : H.panel ? `<section class="panel">${PANEL[H.panel]()}</section>` : '';
+  const tur = H.iflas ? '' : H.A ? 'ihale' : H.kutla.length || H.gazete ? '' : H.P ? 'masa' : H.D ? 'donat' : H.panel ? 'panel:' + H.panel : '';
+  const html = H.iflas ? iflasCiz() : H.A ? ihaleCiz() : H.kutla.length ? kutlaCiz() : H.gazete ? gazeteCiz() : H.P ? masaCiz() : H.D ? donatCiz() : H.panel ? `<section class="panel">${PANEL[H.panel]()}</section>` : '';
+  if (tur && k.dataset.tur === tur && k.firstChild) yaz(k, html); else k.innerHTML = html;
+  k.dataset.tur = tur;
   const n = k.querySelector('.kaydir'); if (n) n.scrollTop = y;
   if (H.panelEski === H.panel && H.panel) { const p = k.querySelector('.panel'); if (p) p.style.animation = 'none'; }
   H.panelEski = H.panel;
@@ -289,7 +322,7 @@ const sonuc = (hata, iyi) => { if (hata) { bildir(hata, 'kotu'); bip([[220, 0, .
 
 // --- dokunuşlar ---
 const EYLEM = {
-  ...EK_EYLEM, ...ANL_EYLEM,
+  ...EK_EYLEM, ...ANL_EYLEM, ...UYG_EYLEM,
   git: e => { H.panel = null; if (e === 'lig') { H.panel = 'lig'; e = 'ev'; } if (e === 'ozel') { e = 'ihale'; H.ihaleSekme = 'ozel'; } if (ANL_GIT[e]) { H[ANL_GIT[e][1]] = e; e = ANL_GIT[e][0]; } H.ekran = e; katmanCiz(); ciz(true); }, hiz: h => { S.hiz = +h; ciz(true); }, panel: p => { H.panel = p; katmanCiz(); }, kapat,
   bolge: b => { H.bolge = b; if (bolgesi(H.sehir) !== b) H.sehir = Object.keys(S.hatlar).find(k => bolgesi(k) === b) || { tr: 'ESB', yd: 'GYD', uzak: 'JFK' }[b]; ciz(true); }, sehir: k => { H.sehir = k; H.bolge = bolgesi(k); ciz(true); },
   slotAl: k => { if (sonuc(hatAc(k), HATLAR[k].ad + ' hattı senin. Şimdi bir uçak ver.')) { H.panel = 'ata'; katmanCiz(); } },
@@ -321,7 +354,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => { if (e.target.dataset.i === 'fiyat') { S.sayac.fiyat++; kaydet(); } });
 document.addEventListener('pointerdown', e => { if (e.target.type === 'range') surukle = true; }); ['pointerup', 'pointercancel'].forEach(o => document.addEventListener(o, () => { surukle = false; }));
-document.addEventListener('submit', e => { e.preventDefault(); const ad = $('#ad').value.trim() || 'Poyraz'; yeniOyun(ad, girisRenk, girisDesen); sifirla(); S.ses = !H.sesKapali; if (matchMedia('(pointer:coarse)').matches) tamEkran(); basla(); bildir('Hoş geldin patron. İlk uçağın Ankara için hazırlanıyor.'); });
+document.addEventListener('submit', e => { e.preventDefault(); const ad = $('#ad').value.trim() || 'Poyraz'; yeniOyun(ad, girisRenk, girisDesen); sifirla(); S.ses = !H.sesKapali; if (matchMedia('(pointer:coarse)').matches && !uygulamaMi()) tamEkran(); basla(); bildir('Hoş geldin patron. İlk uçağın Ankara için hazırlanıyor.'); });
 document.addEventListener('contextmenu', e => e.preventDefault());
 
 // --- motordan gelen haberler ---
