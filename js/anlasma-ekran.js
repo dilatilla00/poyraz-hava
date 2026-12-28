@@ -6,6 +6,7 @@ const ORTAK_IKON = { site: 'bilet', kahve: 'kahve', mil: 'kart', sigorta: 'semsi
 const yuzde = x => '%' + ondalik(x * 100, 1);
 const gunYaz = dk => dk >= 1440 ? Math.floor(dk / 1440) + ' gün ' + (Math.floor(dk % 1440 / 60) ? Math.floor(dk % 1440 / 60) + ' sa' : '') : dk >= 60 ? Math.floor(dk / 60) + ' saat' : Math.max(1, Math.round(dk)) + ' dk';
 const sekme = (eylem, l, secili, en) => `<div class="bolme" style="background:var(--kart);width:${en}rem;flex-shrink:0">${l.map(([k, ad, n]) => `<button data-a="${eylem}:${k}" class="${secili === k ? 'sec' : ''}">${ad}${n ? `<b class="say">${n}</b>` : ''}</button>`).join('')}</div>`;
+const RES_YER = { smac: 12, leylek: 8, kordon: 92 }; // resmin önemli yeri kenardaysa kart oraya hizalanır
 const simgeKutu = (i, renk, sinif = '') => `<span class="logoK ${sinif}" style="background:${renk}">${ikon(i)}</span>`;
 
 // Bir paketin ne kazandırdığı, tek cümle
@@ -26,7 +27,7 @@ function sponsorKart(k) {
   const etiket = m ? `<span class="hap canliHap">${C('macDk:' + k)}</span><span class="hap skor">${C('macSkor:' + k)}</span>` : s ? `<span class="hap y">${ikon('el')}${s.kalan} gün daha</span>` : kl ? '' : `<span class="hap t">${ikon(IS_IKON[t.is] || 'yaprak')}${t.dal}</span>`;
   const govde = s ? `<div class="k kes">${t.paket[s.p]}, ${para(s.gun)} gün</div>${t.is ? seriCiz(k, 9) + `<div class="k kes">${s.son || 'İlk karşılaşma bekleniyor'}</div>` : `<div class="k">${sponsorEtki(k, s.p)}</div>`}`
     : `<div class="k sMetin">${t.metin}</div>`;
-  return `<article class="kart ukart sKart ${kl ? 'kilitli' : ''} ${s ? 'surer' : ''}" style="--r:${t.renk}"><div class="yer" style="${g('anlasma/' + k)}${k === 'smac' ? ';background-position:50% 12%' : ''}">${etiket}</div><div class="ic"><h3 class="kes">${t.ad}</h3>${govde}
+  return `<article class="kart ukart sKart ${kl ? 'kilitli' : ''} ${s ? 'surer' : ''}" style="--r:${t.renk}"><div class="yer" style="${g('anlasma/' + k)}${RES_YER[k] ? `;background-position:50% ${RES_YER[k]}%` : ''}">${etiket}</div><div class="ic"><h3 class="kes">${t.ad}</h3>${govde}
   <div class="sat" style="margin-top:auto;gap:.6rem">${s && t.is ? `<button class="dug" data-a="prim:${k}" ${s.moral ? 'disabled' : ''}>${s.moral ? 'Prim verildi' : 'Prim, ' + para(primBedeli(s))}</button>` : ''}${tk ? tamDug() : `<button class="dug ${s || yerYok || kl ? '' : 'ana'}" data-a="sponsor:${k}" ${kl ? 'disabled' : ''}>${kl ? ikon('kilit') + t.sv + '. seviyede' : s ? 'Ayrıntı' : ikon('el') + 'Görüşmeye otur'}</button>`}</div></div></article>`;
 }
 function isSatir(o, i, surer) {

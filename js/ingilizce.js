@@ -380,7 +380,7 @@ Rota gözcüsü|Route watcher
 Ana destekçi|Main supporter
 Göç yolundaki yuvaları koruyorlar. Destekledikçe uçaklarına kuş çarpmaz.|They protect nests on the migration route. Support them and birds won't hit your planes.
 Marmara Smaç|Marmara Smash
-Kadın voleybol|Women's volleyball
+Voleybol|Volleyball
 Salon ismi|Arena name
 Smaçları bavuldan hızlı. Beş şehirde salon doluyor.|Their spikes are faster than luggage. Arenas fill up in five cities.
 Peribacası Sokağı|Fairy Chimney Street
@@ -1267,7 +1267,7 @@ Ayarlar|Settings
 * ligi|* league
 Hat ver|Assign route
 Bugünkü kazanç, dökümü aç|Today's earnings, open the breakdown
-* müdür işte|* managers
+* müdür|* managers
 Müdür yok|No managers
 * gün sabit|Fixed for * days
 , ucuz|, cheap

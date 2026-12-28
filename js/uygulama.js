@@ -5,6 +5,16 @@ const yerliGonder = m => { if (YERLI) webkit.messageHandlers.oyun.postMessage(m)
 // Titreşim yalnız iPhone uygulamasında var: 'dokun', 'iyi', 'kotu'
 const titre = tur => { if (YERLI && YERLI.titresim && !(S && S.titresim === false)) yerliGonder({ is: 'titre', tur }); };
 // Kazanılan rozetler Game Center'a başarı olarak gider, kabuk yalnız eksik olanları yollar
+// Apple'ın puan penceresi iyi bir anın ardından istenir: ilk günden sonra ve en çok dört ayda bir. Çıkıp çıkmayacağına Apple karar verir.
+const PUAN_KAYIT = 'poyraz-puan', GUN_MS = 864e5;
+function puanZamani(K) {
+  if (!K || S.lig || !(K.tur === 'lig' ? !K.gec && K.once && K.puan > K.once : K.tur === 'seviye' ? K.n >= 5 : ['kupa', 'rakip', 'muze', 'uzay', 'son'].includes(K.tur))) return false;
+  try {
+    const zaman = +localStorage.getItem(PUAN_KAYIT); if (zaman > Date.now()) return false;
+    localStorage.setItem(PUAN_KAYIT, Date.now() + (zaman ? 120 : 1) * GUN_MS); return !!zaman;
+  } catch (e) { return false; }
+}
+const puanIste = K => { if (YERLI && puanZamani(K)) setTimeout(() => yerliGonder({ is: 'puan' }), 700); };
 const rozetYolla = yeni => { if (S && !S.lig) yerliGonder({ is: 'rozet', hepsi: Object.keys(S.rozet), yeni: yeni || '' }); };
 let kurOnay = null; // tarayıcının kendi yükleme penceresi (Android ve bilgisayarda Chrome)
 Object.assign(IKON, {

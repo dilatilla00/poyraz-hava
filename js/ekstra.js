@@ -113,7 +113,7 @@ const EK_PANEL = {
 // --- dokunuşlar ---
 const EK_EYLEM = {
   gazeteKapat: () => { H.gazete = false; katmanCiz(); ciz(true); }, gazeteAc: () => { H.gazete = true; H.panel = null; katmanCiz(); }, gazeteAyar: () => { S.gazeteAc = !S.gazeteAc; katmanCiz(); },
-  kutlaKapat: () => { H.kutla.shift(); if (!H.kutla.length && S.lig && S.lig.bitti) return ligCik(); if (!H.kutla.length && tamDavet()) return; katmanCiz(); ciz(true); }, sirketSekme: s => { H.sirketSekme = s; katmanCiz(); }, takvim: () => { H.sirketSekme = 'takvim'; H.panel = 'sirket'; katmanCiz(); },
+  kutlaKapat: () => { const K = H.kutla.shift(); if (!H.kutla.length && S.lig && S.lig.bitti) { ligCik(); return puanIste(K); } if (!H.kutla.length && tamDavet()) return; katmanCiz(); ciz(true); if (!H.kutla.length) puanIste(K); }, sirketSekme: s => { H.sirketSekme = s; katmanCiz(); }, takvim: () => { H.sirketSekme = 'takvim'; H.panel = 'sirket'; katmanCiz(); },
   ihaleSekme: s => { H.ihaleSekme = s; ciz(true); }, ozelSec: i => { H.ozelNo = +i; H.panel = 'ozel'; katmanCiz(); },
   ozelGonder: (i, id) => { const o = S.ozel[+i], u = uc(id), h = ozelBaslat(+i, u); if (!h) H.panel = null; sonuc(h, o && OZEL[o.t].ad + (u.sonra ? ' sıraya alındı.' : ' yola çıktı.')); },
   rakipSor: i => { H.rakipNo = +i; H.panel = 'rakip'; katmanCiz(); },

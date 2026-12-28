@@ -150,7 +150,7 @@ function tabloSatir(u) {
   return `<button class="satir" data-a="ucakAc:${u.id}"><span class="yon ${ucuyor ? '' : 'kalk'}">${ikon(bekler ? 'bakim' : u.durum === 'ozel' ? 'yildiz' : ucuyor ? 'varis' : 'kalkis')}</span><span class="harf">${harfler(bekler && u.durum === 'yerde' ? '--:--' : saat(dk % 1440))}</span><span class="harf">${harfler(kod)}</span><img alt="" src="${ucakU(u, 0, 0)}"><span class="drm ${ucuyor ? 'mavi' : bekler ? 'kirmizi' : 'yesil'}">${C('kisa:' + u.id)}</span>${cubuk('ucus:' + u.id, ucuyor ? 'var(--mavi)' : '#7C8696')}</button>`;
 }
 function kutuDurum(k) {
-  if (k === 'personel') { const n = Object.values(S.ekip).filter(Boolean).length; return [n ? n + ' müdür işte' : 'Müdür yok']; }
+  if (k === 'personel') { const n = Object.values(S.ekip).filter(Boolean).length; return [n ? n + ' müdür' : 'Müdür yok']; }
   if (k === 'yakit') return S.sabit ? [S.sabit.gun + ' gün sabit'] : ['%' + Math.round(yakitFiyat() * 100) + (S.yakit < .92 ? ', ucuz' : S.yakit > 1.1 ? ', pahalı' : '')];
   if (k === 'bakim') { const n = S.filo.filter(u => u.kond < 65).length; return [n ? n + ' yorgun' : 'Sağlam', n]; }
   if (k === 'reklam') return [S.reklam ? 'Yayında, ' + S.reklam.gun + ' gün' : 'Yayın yok'];
