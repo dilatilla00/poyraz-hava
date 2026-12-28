@@ -25,6 +25,7 @@ function yeniOyun(ad, renk, desen) {
 }
 // Eski kayıtlarda bulunmayan alanları doldurur, böylece kimse baştan başlamak zorunda kalmaz
 function tamamla() {
+  anlasmaTamamla();
   const ilk = { desen: 0, hava: null, havaS: null, havaDk: AYAR.havaSuresi, ozel: [], ozelDk: 300, rozet: {}, yorum: [], haber: [], gazete: null, gazeteAc: true, rekor: 0, talepHepsi: 0, gundem: [] };
   for (const k in ilk) if (S[k] === undefined) S[k] = ilk[k];
   if (!S.rakip) S.rakip = RAKIPLER.map(() => ({ kat: 1, alindi: 0 }));
@@ -58,6 +59,7 @@ function sirketDegeri(s = S) {
   for (const k in s.hatlar) d += HATLAR[k].slot * .8;
   s.rakip.forEach(r => { if (r.alindi) d += r.alindi * .5; });
   for (const k in s.yatirim) for (let i = 0; i < s.yatirim[k]; i++) d += yatirimFiyat(k, i) * .7;
+  d += anlasmaDeger(s);
   return Math.round(d);
 }
 const rakipDeger = (i, s = S) => Math.round(RAKIPLER[i][1] * (1 + s.gun * .004) * s.rakip[i].kat);
@@ -106,7 +108,7 @@ function haber(puan, baslik, metin, resim) { if (S.haber && !S.haber.some(h => h
 function gunlukTalep(k) {
   const h = HATLAR[k];
   let c = h.sezon[ay()] * (.65 + S.itibar / 100 * .65);
-  c *= 1 + (S.bonus[k] || 0) + (S.reklam ? S.reklam.carpan : 0) + (S.ekip.pazar ? .1 : 0) + yat('terminal') * .04 + etkiTopla('talep', k) + S.talepHepsi + S.rakip.filter(r => r.alindi).length * .03 + havaTalep(k) + takvimTalep(k);
+  c *= 1 + (S.bonus[k] || 0) + (S.reklam ? S.reklam.carpan : 0) + (S.ekip.pazar ? .1 : 0) + yat('terminal') * .04 + etkiTopla('talep', k) + S.talepHepsi + S.rakip.filter(r => r.alindi).length * .03 + havaTalep(k) + takvimTalep(k) + anlasmaTalep(k);
   return Math.max(0, h.havuz * c);
 }
 const gunlukYuk = k => HATLAR[k].havuz * .07 * (HATLAR[k].yuk || 1) * (1 + yat('kargo') * .1 + (S.bonus['yuk' + k] || 0) + etkiTopla('yuk', k));
@@ -127,15 +129,15 @@ function koltuk(tip, d) {
 }
 function memnuniyet(u, fiyatOrani = 1) {
   if (UCAKLAR[u.tip].tur) return u.kond < 60 ? 78 : 94;
-  const m = [48, 66, 80][u.duzen.a] + [0, 6, 12][u.duzen.i] + u.duzen.b * 1.5 + (S.ekip.kabin ? 6 : 0) - (u.kond < 60 ? 12 : 0) - Math.max(0, fiyatOrani - 1) * 30;
+  const m = [48, 66, 80][u.duzen.a] + [0, 6, 12][u.duzen.i] + u.duzen.b * 1.5 + (S.ekip.kabin ? 6 : 0) - (u.kond < 60 ? 12 : 0) - Math.max(0, fiyatOrani - 1) * 30 + anlasmaMem();
   return Math.round(sinirla(m, 5, 99));
 }
-const yakitFiyat = () => (S.sabit ? S.sabit.v : S.yakit) * (1 - etkiTopla('yakit')) * (1 - yat('gunes') * .03);
+const yakitFiyat = () => (S.sabit ? S.sabit.v : S.yakit) * (1 - etkiTopla('yakit')) * (1 - yat('gunes') * .03) * (1 - anlasmaYakit());
 const gelirKat = (tip, k) => turu(tip) === 'kargo' ? 1 : (1 + yat('kargo') * .05) * (HATLAR[k].yd ? 1 + yat('duty') * .05 : 1);
 const ucusSuresi = (tip, k) => Math.round(HATLAR[k].km / UCAKLAR[tip].hiz * 60 + 22);
 const yerSuresi = tip => Math.round(UCAKLAR[tip].donus * (1 - yat('yer') * .06));
-const bakimBedeli = u => Math.round((100 - u.kond) * UCAKLAR[u.tip].p * .0002 * (1 - yat('hangar') * .12));
-const ikramBedeli = i => IKRAM[i][1] * (1 - yat('mutfak') * .12);
+const bakimBedeli = u => Math.round((100 - u.kond) * UCAKLAR[u.tip].p * .0002 * (1 - yat('hangar') * .12) * (1 - ortakTopla('bakim')));
+const ikramBedeli = i => IKRAM[i][1] * (1 - yat('mutfak') * .12) * (1 - ortakTopla('ikram'));
 const ulasir = (tip, k) => UCAKLAR[tip].menzil >= HATLAR[k].km;
 const donusYapan = k => S.filo.filter(u => u.hat === k);
 
@@ -190,7 +192,7 @@ function inis(u) {
   u.durum = 'yerde'; u.sure = u.kalan = yerSuresi(u.tip) + Math.round(hava(u.yon ? k : 'IST').yer * (S.ekip.kaptan ? .5 : 1));
   if (u.yeniHat !== undefined) { u.hat = u.yeniHat; delete u.yeniHat; u.yon = 0; }
   if (u.kond < 45 && Math.random() < .10) { u.durum = 'bakim'; u.sure = u.kalan = 480; const b = bakimBedeli(u) * 1.6; S.para -= b; S.bugun.diger += b; haber(55, t.ad + ' yolda kaldı', u.kuyruk + ' kuyruklu uçak arıza yaptı. Şirket "bakımı aksatmadık" dedi, teknisyen öksürdü.', 'menu/bakim'); duyur('ariza', u); }
-  duyur('inis', u);
+  anlasmaInis(u, k); duyur('inis', u);
   if (u.sonra && !u.yon && u.durum === 'yerde') ozelKalk(u, u.sonra);
   if (seviye() > once) duyur('seviye', seviye());
 }
@@ -215,6 +217,7 @@ function donat(u, d, renk, desen = u.desen) {
   const b = donatBedeli(u, d, renk, desen);
   if (u.durum !== 'yerde') return 'Uçak yere inince hangara girebilir.';
   if (!b) return 'Bir şey değiştirmedin.';
+  if (u.giydir && (renk !== u.renk || desen !== u.desen)) return 'Bu uçak reklam boyasında, anlaşma bitince boyayabilirsin.';
   if (S.para < b) return 'Kasada yeterli para yok.';
   S.para -= b; S.bugun.diger += b; u.duzen = { ...d }; u.renk = renk; u.desen = desen; u.durum = 'hangar'; u.sure = u.kalan = 180; S.sayac.donat++; return null;
 }
@@ -255,7 +258,7 @@ function lotYenile() {
   const diger = [
     { tur: 'is', ad: 'İstanbul, sabah 08.00', not: 'Bütün uçaklarda business yolcusu %15 artar', deger: 1800 + sv * 900 },
     { tur: 'ikinci', tip: eski, kond, ad: 'İkinci el ' + UCAKLAR[eski].ad, not: 'Durumu %' + kond + ', bakımdan geçince iş görür', deger: Math.round(UCAKLAR[eski].p * (.35 + kond / 200) / 100) * 100 },
-    { tur: 'ad', ad: 'Stadyum isim hakkı', not: 'Bütün hatlarda talep kalıcı olarak %3 artar, itibar +5', deger: 2600 + sv * sv * 420 },
+    { tur: 'ad', ad: 'Metro istasyonu isim hakkı', not: 'Bütün hatlarda talep kalıcı olarak %3 artar, itibar +5', deger: 2600 + sv * sv * 420 },
     { tur: 'depo', hat: yk, ad: HATLAR[yk].ad + ' kargo deposu', not: 'Bu hatta taşınacak yük kalıcı olarak %40 artar', deger: Math.round(1500 + HATLAR[yk].slot * .3) },
   ].filter(l => l.tur !== 'depo' || sv >= 3).sort(() => Math.random() - .5);
   S.lotlar.push(...diger.slice(0, 2));
@@ -321,7 +324,7 @@ function ozelUret() {
   duyur('ozelGeldi', T);
 }
 const ozelSure = (o, tip) => 2 * ucusSuresi(tip, o.k) + o.is;
-const ozelOdul = o => Math.round(o.odul * (S.ekip.ozel ? 1.15 : 1));
+const ozelOdul = o => Math.round(o.odul * (S.ekip.ozel ? 1.15 : 1) * prestijKat());
 function ozelUygun(o, u) {
   if (turu(u.tip) !== o.tur) return o.tur === 'kargo' ? 'Kargo uçağı ister' : o.tur === 'vip' ? 'Özel jet ister' : 'Yolcu uçağı ister';
   if (!ulasir(u.tip, o.k)) return 'Menzili yetmiyor';
@@ -386,7 +389,7 @@ function rozetKontrol() { for (const r of ROZETLER) if (!S.rozet[r.k]) { const [
 function hedefKontrol() { const h = HEDEFLER[S.hedef]; if (!h) return; const [v, m] = h.bak(S); if (v >= m) { S.para += h.odul; S.hedef++; duyur('hedef', h); } }
 
 // --- zaman ---
-const yanGelir = () => Object.keys(S.yatirim).reduce((a, k) => a + YATIRIM[k].gelir * S.yatirim[k], 0) + S.rakip.reduce((a, r) => a + rakipGelir(r), 0);
+const yanGelir = () => Object.keys(S.yatirim).reduce((a, k) => a + YATIRIM[k].gelir * S.yatirim[k], 0) + S.rakip.reduce((a, r) => a + rakipGelir(r), 0) + muzeGelir();
 function gunSonu() {
   S.gun++;
   let maas = S.filo.reduce((a, u) => a + UCAKLAR[u.tip].maas, 0) * (1 - yat('akademi') * .08);
@@ -395,7 +398,8 @@ function gunSonu() {
   let yan = yanGelir(); S.itibar = Math.min(100, S.itibar + yat('otel') * .3);
   S.rakip.forEach(r => { if (!r.alindi) r.kat = sinirla(r.kat * rast(.985, 1.017), .7, 1.6); });
   S.para += yan - maas - kira - faiz;
-  S.bugun.maas += maas; S.bugun.diger += kira + faiz - yan;
+  S.bugun.maas += maas; S.bugun.diger += kira + faiz - yan; S.bugun.kira = kira + faiz; S.bugun.yan = yan;
+  anlasmaGun();
   S.gecmis.push(Math.round(gunNet(S.bugun))); if (S.gecmis.length > 14) S.gecmis.shift();
   S.dun = S.bugun; S.bugun = bosGun();
   S.yakit = sinirla(S.yakit + rast(-.09, .09) + (1 - S.yakit) * .12, .7, 1.45); S.yakitGecmis.push(+S.yakit.toFixed(2)); if (S.yakitGecmis.length > 14) S.yakitGecmis.shift();
@@ -416,7 +420,7 @@ function adim(dk) {
   if ((S.havaDk -= dk) <= 0) { S.havaDk += AYAR.havaSuresi; S.hava = S.havaS; S.havaS = havaUret(); duyur('hava'); }
   for (const k in S.hatlar) { const h = S.hatlar[k], y = gunlukYuk(k); h.yuk = Math.min(h.yuk + y * dk / 1440, Math.max(h.yuk, y * 1.2)); }
   if (S.dk > 300 && S.dk < 1380) for (const k in S.hatlar) { const h = S.hatlar[k], g = gunlukTalep(k), v = g * HATLAR[k].pay[3] * .1; h.vip = Math.min(h.vip + v * dk / 1080, Math.max(h.vip, v * .8 + 2)); h.bekleyen.forEach((b, i) => { h.bekleyen[i] = Math.min(b + g * HATLAR[k].pay[i] * dk / 1080, g * HATLAR[k].pay[i] * .45 + 1); }); }
-  if (S.ekip.satis && S.satisGun !== S.gun && S.dk > 330) { S.satisGun = S.gun; for (const k in S.hatlar) if (donusYapan(k).length) S.hatlar[k].fiyat = enIyiFiyat(k); }
+  if (S.ekip.satis && S.satisGun !== S.gun && S.dk > 330) { S.satisGun = S.gun; for (const k in S.hatlar) if (donusYapan(k).length) S.hatlar[k].fiyat = Math.min(enIyiFiyat(k), fiyatTavan(k)); }
   for (const u of [...S.filo]) {
     if (u.durum === 'yerde' && !u.hat) { if (u.kalan > 0) u.kalan = Math.max(0, u.kalan - dk); continue; }
     u.kalan -= dk; if (u.kalan > 0) continue;
@@ -430,6 +434,7 @@ function adim(dk) {
       else if (S.dk >= AYAR.ilkUcus && S.dk <= AYAR.sonUcus || turu(u.tip) === 'kargo') kalkis(u);
     }
   }
+  anlasmaAdim(dk);
   S.olaylar.forEach(o => { o.kalan -= dk; });
   const gec = S.olaylar.findIndex(o => o.kalan <= 0); if (gec >= 0) duyur('gecOlay', olayCoz(gec, 'b'));
   S.ozel.forEach(o => { o.kalan -= dk; }); if (S.ozel.some(o => o.kalan <= 0)) S.ozel = S.ozel.filter(o => o.kalan > 0);

@@ -5,10 +5,14 @@ Havalimanı Simülatörü: tek pervaneli uçakla başlayıp kendi havayolunu kur
 ## Oyunda neler var
 
 - 30 şehir: 16 yurt içi, 14 yurt dışı
-- 8 uçak modeli: yolcu, kargo ve özel jet; 12 renk, 8 kuyruk deseni
+- 8 uçak modeli: yolcu, kargo ve özel jet; 12 renk, 12 kuyruk deseni
 - Şehir şehir hava durumu, mevsimler ve bayram takvimi
 - Özel seferler, slot ihaleleri, pazarlık masası
-- Sabah gazetesi, yolcu yorumları, 27 olay, 24 rozet
+- Sponsorluk: 9 takım, kulüp ve proje. Maçlar canlı oynanır, sezon sonunda kupa gelir
+- İş anlaşmaları: süreli hedefler, pazarlık, avans ve ceza. 7 kalıcı ortak
+- Genel merkez (6 basamak), uçak müzesi (8 parça) ve patronun keyfine 8 alışveriş; hepsi prestij kazandırır
+- Paranın nereden gelip nereye gittiğini gösteren hesap defteri
+- Sabah gazetesi, yolcu yorumları, 39 olay, 33 rozet, 31 hedef
 - Satın alınabilen rakip havayolları
 
 ## Çalıştırma
@@ -25,6 +29,8 @@ Sonra tarayıcıda `http://localhost:8000` adresini aç.
 
 - `js/veri.js`: fiyatlar ve oyun dengesi
 - `js/motor.js`: oyun kuralları
+- `js/anlasma.js`: sponsorluk, iş anlaşması, ortaklık, genel merkez, müze ve prestij kuralları
+- `js/anlasma-ekran.js`: Anlaşma ve Holding ekranları
 - `js/olaylar.js`: olaylar, yolcu yorumları ve gazete haberleri
 - `js/arayuz.js`: ekranlar
 - `js/ekstra.js`: gazete, kutlama, şirket, lig ve özel sefer ekranları

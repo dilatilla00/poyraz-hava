@@ -136,7 +136,7 @@ const EKIP = {
 const REKLAM = [
   { ad: 'Radyo spotu', p: 400, carpan: .15, gun: 2, iz: 0 },
   { ad: 'Televizyon reklamı', p: 1500, carpan: .35, gun: 3, iz: 2 },
-  { ad: 'Forma sponsorluğu', p: 4000, carpan: .25, gun: 10, iz: 5 },
+  { ad: 'Vapur ve tramvay giydirme', p: 4000, carpan: .25, gun: 10, iz: 5 },
   { ad: 'Dünya turu belgeseli', p: 18000, carpan: .4, gun: 12, iz: 10 },
 ];
 
@@ -187,6 +187,15 @@ const ROZETLER = [
   { k: 'yil', ad: 'Bir yıl ayakta', not: '60 gün dayan', ikon: 'takvim', odul: 6000, bak: s => [s.gun, 61] },
   { k: 'yut', ad: 'Büyük balık', not: 'Bir rakibini satın al', ikon: 'lig', odul: 8000, bak: s => [s.rakip.filter(r => r.alindi).length, 1] },
   { k: 'tek', ad: 'Gökyüzünün sahibi', not: 'Bütün rakiplerini satın al', ikon: 'lig', odul: 250000, bak: s => [s.rakip.filter(r => r.alindi).length, 6] },
+  { k: 'el', ad: 'El sıkıştık', not: 'İlk sponsorluğunu imzala', ikon: 'el', odul: 600, bak: s => [s.sayac.sponsor, 1] },
+  { k: 'tribun', ad: 'Tribün lideri', not: 'Desteklediklerin 20 kez kazansın', ikon: 'top', odul: 8000, bak: s => [s.sayac.galibiyet, 20] },
+  { k: 'kupa', ad: 'Kupa dolabı', not: 'Bir kupa kaldır', ikon: 'kupa', odul: 5000, bak: s => [s.kupa.length, 1] },
+  { k: 'kupa5', ad: 'Dolaba sığmıyor', not: '5 kupa kaldır', ikon: 'kupa', odul: 50000, bak: s => [s.kupa.length, 5] },
+  { k: 'soz', ad: 'Sözünün eri', not: '10 iş anlaşmasını tamamla', ikon: 'imza', odul: 12000, bak: s => [s.sayac.anlasma, 10] },
+  { k: 'kule', ad: 'Bulutların üstü', not: 'Gökdelene taşın', ikon: 'bina', odul: 80000, bak: s => [s.merkez, 5] },
+  { k: 'muze', ad: 'Müdür bey', not: 'Müze koleksiyonunu tamamla', ikon: 'muze', odul: 90000, bak: s => [Object.keys(s.muze).length, Object.keys(MUZE).length] },
+  { k: 'keyif', ad: 'Patronun keyfi', not: 'Kendine 4 şey al', ikon: 'gunes', odul: 9000, bak: s => [Object.keys(s.patron).length, 4] },
+  { k: 'saygin', ad: 'Sayın patron', not: 'Prestijini 50 yap', ikon: 'elmas', odul: 60000, bak: s => [prestij(s), 50] },
   { k: 'kedi', ad: 'Kedi dostu', not: 'Gizli rozet', ikon: 'yildiz', odul: 500, bak: s => [s.sayac.kedi, 1] },
 ];
 
@@ -198,19 +207,30 @@ const HEDEFLER = [
   { ad: 'Bir uçağını baştan donat', git: 'ucak', odul: 600, bak: s => [s.sayac.donat, 1] },
   { ad: 'Bir ihale kazan', git: 'ihale', odul: 1000, bak: s => [s.sayac.ihale, 1] },
   { ad: 'Holdinge ilk yatırımını yap', git: 'holding', odul: 1000, bak: s => [Object.values(s.yatirim).reduce((a, b) => a + b, 0), 1] },
+  { yeni: 1, ad: 'Bir takıma ya da kulübe sponsor ol', git: 'sponsor', odul: 1200, bak: s => [s.sayac.sponsor, 1] },
   { ad: 'Kırlangıç 180 sahibi ol', git: 'ucak', odul: 2500, bak: s => [s.filo.filter(u => u.tip === 'kirlangic').length, 1] },
   { ad: '5 hatta uç', git: 'harita', odul: 3000, bak: s => [Object.keys(s.hatlar).length, 5] },
+  { yeni: 1, ad: 'Bir iş anlaşmasını tamamla', git: 'is', odul: 2500, bak: s => [s.sayac.anlasma, 1] },
   { ad: '10.000 yolcu taşı', git: 'ev', odul: 4000, bak: s => [s.sayac.yolcu, 10000] },
+  { yeni: 1, ad: 'Genel merkezini bahçeli ofise taşı', git: 'merkez', odul: 2500, bak: s => [s.merkez, 1] },
   { ad: 'Yurt dışına uç', git: 'harita', odul: 8000, bak: s => [Object.keys(s.hatlar).filter(k => HATLAR[k].yd).length, 1] },
   { ad: 'Leylek 330 sahibi ol', git: 'ucak', odul: 15000, bak: s => [s.filo.filter(u => u.tip === 'leylek').length, 1] },
+  { yeni: 1, ad: 'Üç şirketle ortak ol', git: 'ortak', odul: 12000, bak: s => [Object.keys(s.ortak).length, 3] },
   { ad: 'Şirket değerini 1 milyar liraya çıkar', git: 'holding', odul: 30000, bak: s => [Math.round(sirketDegeri(s) / 1000), 1000] },
   { ad: '3 özel sefer tamamla', git: 'ozel', odul: 6000, bak: s => [s.sayac.ozel, 3] },
   { ad: 'Kargo uçağı uçur, 200 ton taşı', git: 'ucak', odul: 12000, bak: s => [Math.round(s.sayac.yuk), 200] },
   { ad: '12 hatta uç', git: 'harita', odul: 15000, bak: s => [Object.keys(s.hatlar).length, 12] },
+  { yeni: 1, ad: 'Bir kupa kaldır', git: 'sponsor', odul: 18000, bak: s => [s.kupa.length, 1] },
   { ad: 'Bir rakibini satın al', git: 'lig', odul: 20000, bak: s => [s.rakip.filter(r => r.alindi).length, 1] },
   { ad: '100.000 yolcu taşı', git: 'ev', odul: 40000, bak: s => [s.sayac.yolcu, 100000] },
+  { yeni: 1, ad: 'Müzene 4 parça koy', git: 'muze', odul: 35000, bak: s => [Object.keys(s.muze).length, 4] },
   { ad: 'Okyanusu aş, uzak bir hat aç', git: 'harita', odul: 50000, bak: s => [Object.keys(s.hatlar).filter(k => HATLAR[k].uzak).length, 1] },
   { ad: 'Albatros 520 sahibi ol', git: 'ucak', odul: 60000, bak: s => [s.filo.filter(u => u.tip === 'albatros').length, 1] },
   { ad: 'Ligde birinci ol', git: 'lig', odul: 100000, bak: s => [ligSirasi(s) === 1 ? 1 : 0, 1] },
   { ad: 'Bütün rakiplerini satın al', git: 'lig', odul: 200000, bak: s => [s.rakip.filter(r => r.alindi).length, 6] },
+  { ad: 'Gökdelene taşın', git: 'merkez', odul: 150000, bak: s => [s.merkez, 5] },
+  { ad: 'Müze koleksiyonunu tamamla', git: 'muze', odul: 150000, bak: s => [Object.keys(s.muze).length, Object.keys(MUZE).length] },
+  { ad: 'Uzaya çık', git: 'patron', odul: 300000, bak: s => [s.patron.uzay ? 1 : 0, 1] },
 ];
+// Araya sonradan giren hedeflerin yeri. Eski kayıtlar bununla kaydırılır.
+const HEDEF_YENI = HEDEFLER.map((h, i) => h.yeni ? i : -1).filter(i => i >= 0);

@@ -56,12 +56,17 @@ const DESENLER = [
   { ad: 'Lale', kuyruk: '<path d="M52 8C58 18 65 21 69 18C72 34 66 47 52 50C38 47 32 34 35 18C39 21 46 18 52 8Z" fill="#fff"/><path d="M52 50V72M52 66Q62 62 66 54" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>', govde: '<path d="M0 40H64Q96 74 40 120H0Z" fill="%C%"/>' },
   { ad: 'Yıldızlı', kuyruk: _yildiz(56, 38, 15) + _yildiz(34, 18, 6) + _yildiz(66, 14, 4.5) + _yildiz(84, 52, 4.5), govde: '<path d="M0 88H450V130H0Z" fill="%C%"/>' },
   { ad: 'Nazar', kuyruk: '<circle cx="54" cy="36" r="20" fill="#1D3F94"/><circle cx="54" cy="36" r="14" fill="#fff"/><circle cx="54" cy="36" r="9.500" fill="#57B6EA"/><circle cx="54" cy="36" r="4.500" fill="#14213D"/>', govde: KUSAK },
+  // Aşağıdakiler sponsorlukla açılır, kilit: hangi anlaşma açar
+  { ad: 'Futbol', kilit: ['kordon', 'atlas'], kuyruk: '<circle cx="50" cy="35" r="20" fill="#fff"/><path d="M50 26L58.500 32.200L55.200 42.200H44.800L41.500 32.200Z" fill="#2B303A"/><path d="M50 26V15M58.500 32.200L69 29M55.200 42.200L62 51M44.800 42.200L38 51M41.500 32.200L31 29" stroke="#2B303A" stroke-width="2.400"/>', govde: KUSAK },
+  { ad: 'Leylek', kilit: ['leylek'], kuyruk: '<path d="M30 48Q34 30 50 32Q55 24 53 14Q54 6 60 7L78 12L60 13.500Q62 26 58 36Q52 50 30 48Z" fill="#fff"/><path d="M30 48Q34 37 48 39Q44 48 30 48Z" fill="#2B303A"/><path d="M62 8.500L80 12.500L62 13Z" fill="#E0503A"/><path d="M44 47V64M50 46V64" stroke="#E0503A" stroke-width="2.400"/>', govde: '<path d="M0 88H450V130H0Z" fill="%C%"/>' },
+  { ad: 'Balon', kilit: ['dizi'], kuyruk: '<path d="M36 26Q36 8 52 8Q68 8 68 26Q67 36 56 44H48Q37 36 36 26Z" fill="#fff"/><path d="M47 9Q42 26 49 44H55Q62 26 57 9Q52 7 47 9Z" fill="%D%" opacity=".55"/><path d="M49 44L50 51M55 44L54 51" stroke="#fff" stroke-width="1.200"/><path d="M48 51H56V57H48Z" fill="#fff"/><circle cx="24" cy="18" r="5" fill="#fff" opacity=".7"/>', govde: '<path d="M-10 84Q50 66 110 84T230 84T350 84T470 84V130H-10Z" fill="%C%" opacity=".9"/>' },
+  { ad: 'Roket', kilit: ['roket'], kuyruk: '<g transform="rotate(28 52 34)"><path d="M43 48V24Q45 12 52 6Q59 12 61 24V48Z" fill="#fff"/><circle cx="52" cy="25" r="4.500" fill="%D%"/><path d="M43 36L35 50H43ZM61 36L69 50H61Z" fill="#fff"/><path d="M46 50Q52 68 58 50Z" fill="#FFC24D"/></g>', govde: KUSAK },
 ];
 function desenle(svg, d) {
   const D = DESENLER[d]; if (!d || !D) return svg;
   return svg.replace(/<path d="M-20 44L120 4V20L-20 60Z" fill="#fff"\/><path d="M-20 74L120 34V44L-20 84Z" fill="#fff" opacity="\.9"\/>/, () => D.kuyruk).replace(KUSAK, () => D.govde);
 }
-const desenSimge = (d, c, k) => `<svg viewBox="0 0 100 66" aria-hidden="true"><clipPath id="ds${d}"><path d="M30 64L16 12Q15 6 21 6H46Q51 6 54 10L100 64Z"/></clipPath><g clip-path="url(#ds${d})"><path d="M0 -30H110V80H0Z" fill="${c}"/>${d ? DESENLER[d].kuyruk : SERIT}<path d="M-10 -40H26L60 70H20Z" fill="${k}" opacity=".25"/></g></svg>`;
+const desenSimge = (d, c, k) => `<svg viewBox="0 0 100 66" aria-hidden="true"><clipPath id="ds${d}"><path d="M30 64L16 12Q15 6 21 6H46Q51 6 54 10L100 64Z"/></clipPath><g clip-path="url(#ds${d})"><path d="M0 -30H110V80H0Z" fill="${c}"/>${(d ? DESENLER[d].kuyruk : SERIT).replaceAll('%C%', c).replaceAll('%D%', k)}<path d="M-10 -40H26L60 70H20Z" fill="${k}" opacity=".25"/></g></svg>`;
 
 // --- yolcu ve ekip yüzleri: aynı sayı hep aynı yüzü verir ---
 function yuz(n) {
@@ -75,6 +80,21 @@ function yuz(n) {
 
 // --- ek ikonlar ---
 Object.assign(IKON, {
+  top: '<circle cx="12" cy="12" r="10"/><path d="M12 7.500l4.300 3.100-1.600 5h-5.400l-1.600-5ZM12 2v5.500M21.500 9l-5.200 1.600M18 20l-3.300-4.400M6 20l3.300-4.400M2.500 9l5.200 1.600"/>',
+  kupa: '<path d="M6 9H4.500a2.500 2.500 0 0 1 0-5H6M18 9h1.500a2.500 2.500 0 0 0 0-5H18M4 22h16M10 14.660V17c0 .550-.470.980-.970 1.210C7.850 18.750 7 20.240 7 22M14 14.660V17c0 .550.470.980.970 1.210C16.150 18.750 17 20.240 17 22M18 2H6v7a6 6 0 0 0 12 0Z"/>',
+  imza: '<path d="M12 20h9M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  muze: '<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4Z"/>',
+  elmas: '<path d="M6 3h12l4 6-10 13L2 9ZM11 3 8 9l4 13 4-13-3-6M2 9h20"/>',
+  kahve: '<path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM6 2v2M10 2v2M14 2v2"/>',
+  kart: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  semsiye: '<path d="M22 12a10 10 0 0 0-20 0ZM12 12v8a2 2 0 0 0 4 0M12 2v1"/>',
+  damla: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.900-3-5.500s-3.500-4-4-6.500c-.500 2.500-2 4.900-4 6.500C6 11.100 5 13 5 15a7 7 0 0 0 7 7Z"/>',
+  dunya: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.500 14.500 0 0 0 0 20 14.500 14.500 0 0 0 0-20M2 12h20"/>',
+  grafik: '<path d="M3 3v18h18M8 17v-5M13 17V7M18 17v-9"/>',
+  tv: '<rect width="20" height="15" x="2" y="7" rx="2"/><path d="m17 2-5 5-5-5"/>',
+  bayrak: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1ZM4 22v-7"/>',
+  roket: '<path d="M9 17V9c0-3 1.500-5.500 3-7 1.500 1.500 3 4 3 7v8ZM9 11l-4 5v2l4-1M15 11l4 5v2l-4-1M11 20.500l1 1.500 1-1.500"/><circle cx="12" cy="9" r="1"/>',
+  kalp: '<path d="M19 14c1.500-1.500 3-3.200 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.800 0-3 .500-4.500 2-1.500-1.500-2.700-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7Z"/>',
   bulut: '<path d="M17.500 19H9a7 7 0 1 1 6.710-9h1.790a4.500 4.500 0 1 1 0 9Z"/>',
   yagmur: '<path d="M4 14.900A7 7 0 1 1 15.710 8h1.790a4.500 4.500 0 0 1 2.500 8.240"/><path d="M16 14v6M8 14v6M12 16v6"/>',
   simsek: '<path d="M6 16.330A7 7 0 1 1 15.710 8h1.790a4.500 4.500 0 0 1 .500 8.970"/><path d="m13 12-3 5h4l-3 5"/>',
